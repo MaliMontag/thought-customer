@@ -8,6 +8,7 @@ import { AgeService } from '../services/age.service';
 import { Age } from '../models/age.model';
 import { CategoryService } from '../services/category.service';
 import { Category } from '../models/category.model';
+import { UsersService } from '../services/users.service';
 
 @Component({
   selector: 'app-home-page',
@@ -21,17 +22,25 @@ export class HomePage implements OnInit {
   displayedThoughts: Thought[] = [];
   categories: Category[] = [];
   ageOptions: Age[] = [];
+  profileImageUrl: string = "assets/images/profile-image.png";
+  id: number =1
+  // id: number = Number(localStorage.getItem("userId"));
 
 
-  constructor(private service: ThoughtService, private sanitizer: DomSanitizer, private router: Router, private _ageService: AgeService, private _categoryService: CategoryService, private cdRef:ChangeDetectorRef) { }
+  constructor(private service: ThoughtService, private sanitizer: DomSanitizer, private router: Router, private _ageService: AgeService, private _categoryService: CategoryService, private cdRef: ChangeDetectorRef, private _usersService: UsersService) { }
 
   ngOnInit(): void {
     this.service.getThoughts().subscribe({
       next: (data) => {
         console.log("thoughts came from server");
-//לרענן את התצוגה
-          this.cdRef.detectChanges();
+        //לרענן את התצוגה
+        this.cdRef.detectChanges();
         this.displayedThoughts = data;
+        this.listOfThoughts = data;
+        console.log("cccc");
+        console.log(this.displayedThoughts);
+        console.log(this.displayedThoughts[0].userDTO.image);
+        console.log(this.displayedThoughts[0].userDTO);
       },
       error: (err) => {
         console.error('Error fetching thoughts', err);
@@ -40,15 +49,27 @@ export class HomePage implements OnInit {
     this._categoryService.getCategories().subscribe({
       next: (data) => {
         console.log("categories came from server");
-
+        console.log(data[0].categoryName);
         this.categories = data;
         //לרענן את התצוגה
-          this.cdRef.detectChanges();
+        this.cdRef.detectChanges();
       },
       error: (err) => {
         console.error('Error fetching thoughts', err);
       }
     });
+    this._ageService.getAges().subscribe({
+      next: (ages: Age[]) => {
+        this.ageOptions = ages;
+      },
+      error: (err: any) => {
+        console.error('Error fetching ages:', err);
+
+      }
+
+    });
+
+
   }
 
   //פונקצית המרת התמונה
@@ -60,7 +81,7 @@ export class HomePage implements OnInit {
 
   filterByCategory(categoryName: string) {
     this.displayedThoughts = this.listOfThoughts.filter(
-      t => t.category.categoryName === categoryName
+      t => t.categoryDTO.categoryName === categoryName
     );
   }
 
@@ -95,10 +116,19 @@ export class HomePage implements OnInit {
     this.router.navigate(['/sign-up']);
   }
 
-  signingOut() {
-    this.router.navigate(['/sign-out']);
-  }
 
+  signingOut(): void {
+        debugger;
+    this._usersService.signingOut().subscribe({
+      next: (res) => {
+        console.log("Signed out successfully", res);
+        localStorage.removeItem("userId");
+      },
+      error: (err) => {
+        console.log("Error signing out", err);
+      }
+    });
+  }
   myAccount() {
     this.router.navigate(['/my-account']);
   }

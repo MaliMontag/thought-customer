@@ -19,6 +19,8 @@ export class ThoughtDetails implements OnInit {
   constructor(private _thoughtService: ThoughtService, private route: ActivatedRoute, private sanitizer: DomSanitizer, private router: Router, private cdRef: ChangeDetectorRef, private likesService:LikesService) { }
 
   thought!: Thought;
+  profileImageUrl: string = "assets/images/profile-image.png";
+
   //פונקציה המקבלת את ההגיג לי איידי מהשרת
   ngOnInit(): void {
     var id: number;
@@ -27,11 +29,13 @@ export class ThoughtDetails implements OnInit {
       this._thoughtService.getThoughtById(id).subscribe({
         next: (res) => {
           this.thought = res;
+           console.log(this.thought);
+           console.log("blaaaa"); 
+           console.log(this.thought.responseList);
+  
+           
           //לרענן את התצוגה
           this.cdRef.detectChanges();
-          console.log(this.thought);
-
-
         },
         error: (err) => {
           console.log(err);

@@ -13,6 +13,6 @@ export class ResponseService {
   private baseUrl = 'http://localhost:8080/api/responses';
 
   uploadResponse(responseData: Responses): Observable<any> {
-    return this.http.post(`${this.baseUrl}/uploadResponse`, responseData, { withCredentials: true });
+    return this.http.post(`${this.baseUrl}/addResponse`, responseData, { withCredentials: true });
   }
 }

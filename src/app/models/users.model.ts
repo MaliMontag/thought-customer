@@ -9,7 +9,7 @@ export class Users{
     image!:string;
     imagePath!:string;
     toughtsList!:Thought[];
-    responseList!:Responses[];
-    likeList!:Likes[];
+    responseList?:Responses[];
+    likeList?:Likes[];
 
 }

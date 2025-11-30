@@ -23,6 +23,10 @@ export class SignIn implements OnInit {
   ngOnInit(): void { }
 
   signingIn() {
+    const id=localStorage.getItem("userId");
+    if(id)
+      alert("כבר התחברת למערכת!");
+    else{
     console.log(this.signInForm.value);
     this._usersService.signingIn(this.signInForm.value).subscribe({
       next: (res) => {
@@ -38,7 +42,7 @@ export class SignIn implements OnInit {
         // alert("אימייל או סיסמה שגויים, נסה שוב.");
       }
     })
-
+  }
   }
 
 

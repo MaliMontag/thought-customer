@@ -40,7 +40,7 @@
 
         <div class="user-info-box">
             <p class="username-label">שם משתמש</p>
-            <div class="username-content">@{{ thought.user.userName || 'אנונימי' }}</div>
+            <div class="username-content">@{{ thought.userDTO.userName || 'אנונימי' }}</div>
             <hr class="separator">
         </div>
 
@@ -49,15 +49,17 @@
             <div class="comments-placeholder">
                 @for(x of thought.responseList || []; track x.id){
                 <div class="comment-item">
-                    <p class="comment-username">@{{ x.user.userName }}</p>
-                    @if (x.user.image) {
-                    <div>
-                        <img [src]="getImageUrl(x.user.image)"  />
-                    </div>
-                    }
-                    @else{
-                        <!-- <img [src]="getImageUrl( תמונת ברירת מחדל )"  /> -->
-                    }
+                    
+                    <p class="comment-username">{{ x.user.userName }}</p>
+                    @if(x.user.image!=null){
+                <img [src]="getImageUrl(x.user.image)" 
+                             alt="תמונת פרופיל" 
+                             class="user-avatar" >
+                            }
+                            @else {
+                                {{x.user.image}}
+                                <img [src]="profileImageUrl" alt="תמונת ברירת מחדל" class="user-avatar">
+                            } 
                     <p class="comment-text">{{ x.content }}</p>
                 </div>
                 }

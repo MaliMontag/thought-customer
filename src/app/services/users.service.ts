@@ -34,9 +34,8 @@ export class UsersService {
     return this.http.get<any>(`${this.baseUrl}/getUser/${userId}`);
   }
 
-  //לעשות פונקציה כזו בJAVA
-  signingOut(userId: number): Observable<any>{
-    return this.http.post<any>(`${this.baseUrl}/signOut`,{userId});
+  signingOut(): Observable<any>{
+    return this.http.post<any>(`${this.baseUrl}/signOut`,null);
   }
   
 }

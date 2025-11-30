@@ -17,7 +17,7 @@ export class AddResponse {
 constructor(private responseService:ResponseService){}
   ngOnInit(): void {
    this.response=new Responses();
-   this.response.thought = new Thought();
+   this.response.thought= new Thought();
    this.response.user = new Users();
   }
 

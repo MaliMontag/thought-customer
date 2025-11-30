@@ -54,7 +54,8 @@ export class UploadThought {
         console.warn('User ID not found in local storage. Redirecting to sign in.');
         this.router.navigate(['/signIn']);
       }
-    })
+      //??
+    });
 
     this._ageService.getAges().subscribe({
       next: (ages: Age[]) => {

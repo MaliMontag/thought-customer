@@ -21,7 +21,7 @@ export class MyAccount implements OnInit {
     private _usersService: UsersService,
     private sanitizer: DomSanitizer,
     private router: Router,
-    private cdr: ChangeDetectorRef, private thoughtService: ThoughtService) {
+    private cdr: ChangeDetectorRef, private cdRef: ChangeDetectorRef, private thoughtService: ThoughtService) {
 
   }
 
@@ -29,22 +29,39 @@ export class MyAccount implements OnInit {
   ngOnInit(): void {
     const userIdString = localStorage.getItem('userId');
     console.log(userIdString);
-
+//אם יש משתמש מחובר בלוקאל סטורייג
     if (userIdString) {
       this.userId = +userIdString;
+      //תביא את הפרטים שלו
       this._usersService.getUserById(this.userId).subscribe(
         {
           next: (res) => {
             this.user = res;
+            //לרענן את התצוגה
+        this.cdRef.detectChanges();
+            debugger
+            console.log("sss");
+            
             console.log(this.user?.userName);
+            console.log(this.user?.toughtsList);
+            
             //          this.cdr.detectChanges();
           },
           error: (err) => {
             console.log(err);
           }
         });
-      this.getMyThoughts(this.userId);
-
+ //תביא את ההגיגים שלו
+//  this.thoughtService.getThoughtByUserId(this.userId).subscribe(
+//       {
+//         next: (res) => {
+//           this.myThoughts = res;
+//           console.log(this.myThoughts);
+//         },
+//         error: (err) => {
+//           console.log(err);
+//         }
+//       });
     }
     else {
       console.warn('User ID not found in local storage. Redirecting to sign in.');
@@ -52,18 +69,7 @@ export class MyAccount implements OnInit {
     }
   }
 
-  getMyThoughts(userId: number) {
-    this.thoughtService.getThoughtByUserId(userId).subscribe(
-      {
-        next: (res) => {
-          this.myThoughts = res;
-          console.log(this.myThoughts);
-        },
-        error: (err) => {
-          console.log(err);
-        }
-      });
-  }
+  
 
 
   showDetails(thought: Thought) {
