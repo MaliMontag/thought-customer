@@ -28,7 +28,7 @@ export class UploadThought {
   ) { }
 
   user: Users | null = null;
-  thought!: Thought;
+  // thought!: Thought;
 
   ngOnInit(): void {
     //
@@ -96,35 +96,35 @@ export class UploadThought {
 
     const selectedAgeId: number = +this.uploadThoughtForm.get('age')!.value;
     const selectedAge: Age | undefined = this.ageOptions.find(a => a.id === selectedAgeId);
-    // uploadData.append('title', this.uploadThoughtForm.get('title')!.value);
-    // uploadData.append('desc', this.uploadThoughtForm.get('desc')!.value);
-    // uploadData.append('age', this.uploadThoughtForm.get('age')!.value);
-    // uploadData.append('userId', localStorage.getItem('userId')!);
-    // uploadData.append('date', new Date().toISOString());
+    uploadData.append('title', this.uploadThoughtForm.get('title')!.value);
+    uploadData.append('desc', this.uploadThoughtForm.get('desc')!.value);
+    uploadData.append('age', this.uploadThoughtForm.get('age')!.value);
+    uploadData.append('userId', localStorage.getItem('userId')!);
+    uploadData.append('date', new Date().toISOString());
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //לסדר דחוף את אופן העלאת הנתונים פה!!!!!!!!!!!!
-    this.thought = {
-        id: 0, // מזהה יוגדר ב-Backend
-        title: this.uploadThoughtForm.get('title')!.value,
-        desc: this.uploadThoughtForm.get('desc')!.value,
-        date: new Date(),
-        user: this.user, // המשתמש המחובר
-        age: selectedAge!, // הגיל שנבחר (נניח שהוא נמצא)
-        // category: { id: 1, name: 'כללי' } as Category, // נניח שיש ברירת מחדל
-        imagePath: '', // יוגדר ב-Backend
-        image: '', // יוגדר ב-Backend
-        responseList: [],
-        likesList: []
-    };
-    this._thoughtsService.uploadingThought(this.thought).subscribe({
+    // this.thought = {
+    //     id: 0, // מזהה יוגדר ב-Backend
+    //     title: this.uploadThoughtForm.get('title')!.value,
+    //     desc: this.uploadThoughtForm.get('desc')!.value,
+    //     date: new Date(),
+    //     user: this.user, // המשתמש המחובר
+    //     age: selectedAge!, // הגיל שנבחר (נניח שהוא נמצא)
+    //     // category: { id: 1, name: 'כללי' } as Category, // נניח שיש ברירת מחדל
+    //     imagePath: '', // יוגדר ב-Backend
+    //     image: '', // יוגדר ב-Backend
+    //     responseList: [],
+    //     likesList: []
+    // };
+    this._thoughtsService.uploadingThought(uploadData).subscribe({
       next: (res) => {
-        console.log(this.thought);
+        console.log(uploadData);
 
         console.log(res);
       },
       error: (err) => {
-        console.log(this.thought);
-        console.log(this.thought.user.id);
+        // console.log(this.thought);
+        // console.log(this.thought.user.id);
 
         console.log(err);
       }
