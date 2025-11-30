@@ -41,6 +41,15 @@
         <div class="user-info-box">
             <p class="username-label">שם משתמש</p>
             <div class="username-content">@{{ thought.userDTO.userName || 'אנונימי' }}</div>
+              @if(thought.userDTO.image!=null){
+                <img [src]="getImageUrl(thought.userDTO.image)" 
+                             alt="תמונת פרופיל" 
+                             class="user-avatar" >
+                            }
+                            @else {
+                                <!-- {{thought.userDTO.image}} -->
+                                <img [src]="profileImageUrl" alt="תמונת ברירת מחדל" class="user-avatar">
+                            } 
             <hr class="separator">
         </div>
 
@@ -57,7 +66,7 @@
                              class="user-avatar" >
                             }
                             @else {
-                                {{x.user.image}}
+                                <!-- {{x.user.image}} -->
                                 <img [src]="profileImageUrl" alt="תמונת ברירת מחדל" class="user-avatar">
                             } 
                     <p class="comment-text">{{ x.content }}</p>

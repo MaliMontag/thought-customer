@@ -31,6 +31,7 @@ export class ThoughtDetails implements OnInit {
           this.thought = res;
            console.log(this.thought);
            console.log("blaaaa"); 
+          //  debugger;
            console.log(this.thought.responseList);
   
            

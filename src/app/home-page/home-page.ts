@@ -34,13 +34,22 @@ export class HomePage implements OnInit {
       next: (data) => {
         console.log("thoughts came from server");
         //לרענן את התצוגה
-        this.cdRef.detectChanges();
+        //this.cdRef.detectChanges();
         this.displayedThoughts = data;
         this.listOfThoughts = data;
+        // debugger;
+        console.log(data);
+        
         console.log("cccc");
-        console.log(this.displayedThoughts);
-        console.log(this.displayedThoughts[0].userDTO.image);
-        console.log(this.displayedThoughts[0].userDTO);
+        // console.log(this.displayedThoughts);
+        // console.log(this.displayedThoughts[0].userDTO.image);
+        // console.log(this.displayedThoughts[0].userDTO);
+        if (this.displayedThoughts.length > 0 && this.displayedThoughts[0].userDTO) {
+          console.log(this.displayedThoughts[0].userDTO.image);
+          console.log(this.displayedThoughts[0].userDTO);
+      } else {
+          console.log("המערך ריק או חסר userDTO בהגיג הראשון.");
+      }
       },
       error: (err) => {
         console.error('Error fetching thoughts', err);
@@ -52,7 +61,7 @@ export class HomePage implements OnInit {
         console.log(data[0].categoryName);
         this.categories = data;
         //לרענן את התצוגה
-        this.cdRef.detectChanges();
+        //this.cdRef.detectChanges();
       },
       error: (err) => {
         console.error('Error fetching thoughts', err);
@@ -61,6 +70,8 @@ export class HomePage implements OnInit {
     this._ageService.getAges().subscribe({
       next: (ages: Age[]) => {
         this.ageOptions = ages;
+        console.log(ages);
+        
       },
       error: (err: any) => {
         console.error('Error fetching ages:', err);
