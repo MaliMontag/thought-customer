@@ -7,8 +7,8 @@ import { Users } from "./users.model";
 export class Thought{
     id!:number;
     title!:string;
-    imagePath!:string;
-    image!:string;
+    imagePath?:string;
+    image?:string;
     desc!:string;
     date!:Date;
     userDTO!:Users;

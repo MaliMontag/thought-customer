@@ -1,40 +1,76 @@
+<!-- כותרת -->
+<!-- <h1 class="account-title">My Account</h1>
+
+
+@if(user)
+{
+<div>{{user.userName}}</div>
+}
+<h2>My thoughts:</h2>
+@if(myThoughts!= null){
+@for(x of myThoughts; track x.id){
 <div>
-    <h1>MY ACCOUNT</h1>
-    <!-- <h2>My thoughts:</h2>
-    @if(userThoughts.length>0){
-        @for(t of userThoughts; track t.id){
-            <div>
-                <h3>{{t.title}}</h3>
-                <p>{{t.desc}}</p>
-                @if(t.image){
-                   <img [src]="getImageUrl(t.image)" 
-             alt="thought image" 
-             class="thought-image"/>
+    <h3>{{x.title}}</h3>
+    <p>{{x.desc}}</p>
+    @if(x.image){
+    <div class="image-wrapper">
+        <img [src]="getImageUrl(x.image)" alt="תמונת הגיג" class="thought-image" />
+    </div> }
+    @else {}
+</div>
+<button (click)="showDetails(x)">watch</button>
+}
+}
+
+@else{
+<h2>Please log in to see your account details.</h2>
+} -->
+<div class="my-account-container">
+    
+    <section class="account-main-content">
+        
+        <h1 class="account-title">My Account</h1>
+        
+        @if(user) {
+            <div class="account-info-box">
+                <div class="info-label">שם משתמש:</div>
+                <div class="info-content">{{user.userName}}</div>
+                </div>
+
+            <h2 class="sidebar-widget-title">My thoughts:</h2>
+            
+            @if(myThoughts != null && myThoughts.length > 0){
+                @for(x of myThoughts; track x.id){
+                    <div class="sidebar-widget"> <h3>{{x.title}}</h3>
+                        <p>{{x.desc}}</p>
+                        
+                        @if(x.image){
+                            <div class="image-wrapper">
+                                <img [src]="getImageUrl(x.image)" alt="תמונת הגיג" class="thought-image" />
+                            </div>
+                        }
+                        
+                        <button class="edit-button" (click)="showDetails(x)">watch</button>
+                    </div>
                 }
-            </div>
-            <button (click)="showDetails(t)">watch</button>
-        }
-    } -->
+            } @else {
+                <p>No thoughts found yet.</p>
+            }
 
-    @if(user)
-    {
-    <div>{{user.userName}}</div>
-    }
-    <h2>My thoughts:</h2>
-    @if(myThoughts!= null){
-    @for(x of myThoughts || []; track x.id){
-    <div>
-        <h3>{{x.title}}</h3>
-        <p>{{x.desc}}</p>
-        @if(x.image){
-        <img [src]="getImageUrl(x.image)" alt="thought image" class="thought-image" />
+        } @else {
+            <h2 class="loading-message">Please log in to see your account details.</h2>
         }
-    </div>
-    <button (click)="showDetails(x)">watch</button>
-    }
-    }
+        
+    </section>
 
-    <!-- @else{
-    <h2>Please log in to see your account details.</h2>
-    } -->
+    <aside class="sidebar-account">
+        <div class="sidebar-widget">
+            <h3 class="sidebar-widget-title">Quick Links</h3>
+            <ul>
+                <li><a [routerLink]="['/upload-thought']">הוסף הגיג חדש</a></li>
+                <li><a [routerLink]="['/settings']">הגדרות חשבון</a></li>
+            </ul>
+        </div>
+    </aside>
+
 </div>

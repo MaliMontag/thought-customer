@@ -43,6 +43,21 @@
                 }
             </div>
 
+             <div>
+                <label for="category">קטגוריה:</label>
+                <select id="category" formControlName="category">
+                    <option value="">בחר קטגוריה</option>
+                    @for (category of categoryOptions; track category.id){
+                    <option [value]="category.id">{{ category.categoryName }}</option>
+                    }
+                </select>
+
+                @if(uploadThoughtForm.get('category')?.invalid && uploadThoughtForm.get('category')?.touched) {
+                <p class="validation-error">נא לבחור קטגוריה.</p>
+                }
+            </div>
+            
+
 
 
             <button class="button" type="submit" [disabled]="uploadThoughtForm.invalid">להעלאת התוכן</button>

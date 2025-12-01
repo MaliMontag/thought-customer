@@ -9,6 +9,8 @@ import { Age } from '../models/age.model';
 import { CategoryService } from '../services/category.service';
 import { Category } from '../models/category.model';
 import { UsersService } from '../services/users.service';
+import { LikesService } from '../services/likes.service';
+import { Likes } from '../models/likes.model';
 
 @Component({
   selector: 'app-home-page',
@@ -27,16 +29,16 @@ export class HomePage implements OnInit {
   // id: number = Number(localStorage.getItem("userId"));
 
 
-  constructor(private service: ThoughtService, private sanitizer: DomSanitizer, private router: Router, private _ageService: AgeService, private _categoryService: CategoryService, private cdRef: ChangeDetectorRef, private _usersService: UsersService) { }
+  constructor(private service: ThoughtService, private sanitizer: DomSanitizer, private router: Router, private _ageService: AgeService, private _categoryService: CategoryService, private cdRef: ChangeDetectorRef, private _usersService: UsersService, private _likesService:LikesService) { }
 
   ngOnInit(): void {
     this.service.getThoughts().subscribe({
       next: (data) => {
         console.log("thoughts came from server");
         //לרענן את התצוגה
-        //this.cdRef.detectChanges();
         this.displayedThoughts = data;
         this.listOfThoughts = data;
+                this.cdRef.detectChanges();
         // debugger;
         console.log(data);
         
@@ -148,6 +150,23 @@ export class HomePage implements OnInit {
     this.router.navigate(['/upload-thought']);
   }
 
+  addLike(thoughtId: number) {
+    const userId = Number(localStorage.getItem("userId"));
+    
+    const dataToSend={
+      thoughtId: thoughtId,
+      userId: userId
+    }
+    this._likesService.addLike(dataToSend).subscribe({
+      next: (res) => {
+        console.log("Like added successfully", res);
+        // אפשר לעדכן את הממשק כאן אם צריך
+      },
+      error: (err) => {
+        console.log("Error adding like", err);
+      }
+    }); 
+  }
   // checkLike(){
 
   // }

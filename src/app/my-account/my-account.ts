@@ -21,7 +21,7 @@ export class MyAccount implements OnInit {
     private _usersService: UsersService,
     private sanitizer: DomSanitizer,
     private router: Router,
-    private cdr: ChangeDetectorRef, private cdRef: ChangeDetectorRef, private thoughtService: ThoughtService) {
+   private cdRef: ChangeDetectorRef, private thoughtService: ThoughtService) {
 
   }
 
@@ -37,13 +37,13 @@ export class MyAccount implements OnInit {
         {
           next: (res) => {
             this.user = res;
+            this.myThoughts = res.thoughtsList;
             //לרענן את התצוגה
         this.cdRef.detectChanges();
-            debugger
             console.log("sss");
-            
+            debugger;
             console.log(this.user?.userName);
-            console.log(this.user?.toughtsList);
+            console.log(this.user?.thoughtsList);
             
             //          this.cdr.detectChanges();
           },
@@ -78,6 +78,10 @@ export class MyAccount implements OnInit {
 
   //פונקצית המרת התמונה
   getImageUrl(base64Image: string): SafeUrl {
+    const cleanedBase64 = base64Image.replace(/\s/g, '');
+    if (!cleanedBase64) {
+    return this.sanitizer.bypassSecurityTrustUrl('');
+  }
     const fullUrl = 'data:image/jpeg;base64,' + base64Image;
     // חובה לעקוף את מנגנון האבטחה של Angular (DomSanitizer) עבור Data URIs
     return this.sanitizer.bypassSecurityTrustUrl(fullUrl);

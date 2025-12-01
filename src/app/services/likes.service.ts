@@ -12,15 +12,7 @@ export class LikesService {
   constructor(private http: HttpClient) { }
    private baseUrl = 'http://localhost:8080/api/likes';
   
-     addLike(userId: number, thoughtId: number): Observable<any> {
-        let params = new HttpParams()
-      .set('userId', userId.toString()) // הופכים למחרוזת
-      .set('thoughtId', thoughtId.toString());
-
-    // 2. הגדרת אובייקט האפשרויות
-    const options = {
-        params: params
-    };
-      return this.http.post<any>(`${this.baseUrl}/addLikes`,{}, options);
+     addLike(data: { thoughtId: number, userId: number }): Observable<any> {
+      return this.http.post(`${this.baseUrl}/addLikes`,data);
     }
 }

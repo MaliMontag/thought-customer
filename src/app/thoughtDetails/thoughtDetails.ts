@@ -16,7 +16,7 @@ import { LikesService } from '../services/likes.service';
 })
 export class ThoughtDetails implements OnInit {
 
-  constructor(private _thoughtService: ThoughtService, private route: ActivatedRoute, private sanitizer: DomSanitizer, private router: Router, private cdRef: ChangeDetectorRef, private likesService:LikesService) { }
+  constructor(private _thoughtService: ThoughtService, private route: ActivatedRoute, private sanitizer: DomSanitizer, private router: Router, private cdRef: ChangeDetectorRef, private likesService: LikesService) { }
 
   thought!: Thought;
   profileImageUrl: string = "assets/images/profile-image.png";
@@ -29,12 +29,12 @@ export class ThoughtDetails implements OnInit {
       this._thoughtService.getThoughtById(id).subscribe({
         next: (res) => {
           this.thought = res;
-           console.log(this.thought);
-           console.log("blaaaa"); 
+          console.log(this.thought);
+          console.log("blaaaa");
           //  debugger;
-           console.log(this.thought.responseList);
-  
-           
+          console.log(this.thought.responseList);
+
+
           //לרענן את התצוגה
           this.cdRef.detectChanges();
         },
@@ -56,25 +56,24 @@ export class ThoughtDetails implements OnInit {
     localStorage.setItem("thoughtId", thoughtId.toString());
     this.router.navigate(['/add-response']);
   }
-//אני פה
-//בשגיאה שלי היא בשרת בפונקצית הוספת לייק
-//פה אני בעצם שולפת את האיידי מהלוקאל סטורייג ולוקחת את האיידי של ההגיג ויחד שולחת אתום לשרת לפונקיה בקונרולר של הלייק הבודקת האם יש כבר כזה או לא
+  //אני פה
+  //בשגיאה שלי היא בשרת בפונקצית הוספת לייק
+  //פה אני בעצם שולפת את האיידי מהלוקאל סטורייג ולוקחת את האיידי של ההגיג ויחד שולחת אתום לשרת לפונקיה בקונרולר של הלייק הבודקת האם יש כבר כזה או לא
   like() {
-    const userIdString = localStorage.getItem("userId");
-    if(userIdString) {
-      const userId = parseInt(userIdString);
-        this.likesService.addLike(userId, this.thought.id).subscribe({
+    const userId = Number(localStorage.getItem("userId"));
+
+    const dataToSend = {
+      thoughtId: this.thought.id,
+      userId: userId
+    }
+    this.likesService.addLike(dataToSend).subscribe({
       next: (res) => {
-        console.log("like added successfully");
+        console.log("Like added successfully", res);
+        // אפשר לעדכן את הממשק כאן אם צריך
       },
       error: (err) => {
-        console.log(err);
+        console.log("Error adding like", err);
       }
-    })
-  }
-    else {
-      alert("first you need to log in");
-      return;
-    }
+    });
   }
 }

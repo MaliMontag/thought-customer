@@ -36,26 +36,24 @@
         <p>אין קטגוריות להצגה</p>
         }
         <button (click)="showAll()">הצג הכל</button>
-    </div> 
+    </div>
 
 
     @if (displayedThoughts.length > 0) {
     <section class="thoughts-grid">
         @for (x of displayedThoughts; track x.id) {
-        <article class="thought-card" (click)="showDetails(x)">
+        <article class="thought-card" >
             <div class="card-header">
                 @if(x.userDTO.image!=null){
-                <img [src]="getImageUrl(x.userDTO.image)" 
-                             alt="תמונת פרופיל" 
-                             class="user-avatar" >
-                            }
-                            @else {
-                                {{x.userDTO.image}}
-                                <img [src]="profileImageUrl" alt="תמונת ברירת מחדל" class="user-avatar">
-                            } 
-                         <div class="user-info">
-                            <span class="username">@{{ x.userDTO.userName || 'אנונימי' }}</span>
-                            </div> 
+                <img [src]="getImageUrl(x.userDTO.image)" alt="תמונת פרופיל" class="user-avatar">
+                }
+                @else {
+                {{x.userDTO.image}}
+                <img [src]="profileImageUrl" alt="תמונת ברירת מחדל" class="user-avatar">
+                }
+                <div class="user-info">
+                    <span class="username">{{ x.userDTO.userName || 'אנונימי' }}</span>
+                </div>
             </div>
 
             <div class="card-content">
@@ -74,11 +72,12 @@
 
             <div class="card-footer">
                 <!-- <button (click)="checkLike()">❤️</button> -->
-                <button>❤️</button>
+                <button (click)="addLike(x.id)">❤️</button>
+                <p>{{x.likesList?.length}}</p>
                 <!-- <span class="interaction-count">{{ x.age.ageName }}</span> -->
-                
 
-                <button class="button">
+
+                <button class="button" (click)="showDetails(x)">
                     לצפייה ותגובה ➡️
                 </button>
             </div>
@@ -89,7 +88,7 @@
     <p class="no-thoughts">אין עדיין הגיגים להצגה. בוא והוסף אחד!</p>
     }
 
-    
+
     <div>
         <label>סינון לפי גיל:</label>
         <select (change)="filterByAge($event)">
