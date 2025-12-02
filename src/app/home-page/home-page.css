@@ -1,264 +1,306 @@
-@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap');
 
 :host {
-    --primary-color: #4f46e5;
-    --primary-hover: #4338ca;
-    --bg-color: #f9fafb;
+    /* פלטת צבעים שמחה */
+    --bg-gradient: linear-gradient(120deg, #fff1eb 0%, #ace0f9 100%);
     --card-bg: #ffffff;
-    --text-main: #1f2937;
-    --text-secondary: #6b7280;
-    --sidebar-width: 70px; /* רוחב מינימלי של הסרגל כשהוא סגור */
+    --primary-pop: #ff6b6b; /* אדום-ורוד */
+    --secondary-pop: #4ecdc4; /* טורקיז */
+    --accent-yellow: #ffe66d; /* צהוב */
+    --text-dark: #2d3436;
     
     font-family: 'Rubik', sans-serif;
     display: block;
-    background-color: var(--bg-color);
     min-height: 100vh;
+    
+    /* הרקע הראשי של כל העמוד */
+    background-image: linear-gradient(to top, #f3e7e9 0%, #e3eeff 99%, #e3eeff 100%);
+    background-attachment: fixed; /* הרקע נשאר קבוע בגלילה */
 }
 
-/* --- Layout Container --- */
+/* --- רקע אימוג'ים מרחפים (אנימציה) --- */
+.background-decorations {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* כדי שלא יפריעו ללחיצות */
+    z-index: 0;
+    overflow: hidden;
+}
+
+.background-decorations span {
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.15; /* שקוף כדי לא להציק בעיניים */
+    animation: float 20s infinite linear;
+}
+
+/* מיקומים רנדומליים לאימוג'ים */
+.background-decorations span:nth-child(1) { top: 10%; left: 10%; animation-duration: 25s; }
+.background-decorations span:nth-child(2) { top: 20%; left: 80%; animation-duration: 30s; font-size: 4rem; }
+.background-decorations span:nth-child(3) { top: 60%; left: 15%; animation-duration: 22s; }
+.background-decorations span:nth-child(4) { top: 80%; left: 70%; animation-duration: 28s; }
+.background-decorations span:nth-child(5) { top: 40%; left: 40%; animation-duration: 35s; font-size: 2rem;}
+.background-decorations span:nth-child(6) { top: 90%; left: 20%; animation-duration: 40s; }
+.background-decorations span:nth-child(7) { top: 15%; left: 50%; animation-duration: 32s; }
+.background-decorations span:nth-child(8) { top: 75%; left: 90%; animation-duration: 29s; }
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* --- Layout --- */
 .home-container {
+    position: relative;
+    z-index: 1; /* מעל האימוג'ים */
     max-width: 1400px;
     margin: 0 auto;
-    /* מרווחים כדי שהתוכן לא יוסתר ע"י ההדר והסרגל */
-    padding: 90px 20px 40px 90px; /* Top, Left, Bottom, Right (מותאם ל-RTL) */
+    /* הריווח שביקשת (שמאלה מהסרגל) */
+    padding: 110px 200px 40px 20px; 
     direction: rtl;
 }
 
-/* --- Page Header & Filter Section --- */
+/* --- Header שמח --- */
 .page-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 40px;
     text-align: center;
+    margin-bottom: 50px;
 }
 
-.page-header h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--text-main);
-    margin: 0 0 10px 0;
-    background: linear-gradient(135deg, var(--primary-color), #818cf8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent; /* טקסט גרדיאנט */
+.fun-title {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin: 0;
+    text-shadow: 3px 3px 0px var(--accent-yellow); /* צללית צהובה מדליקה */
+    letter-spacing: -1px;
 }
 
-.page-header p {
-    font-size: 1.1rem;
-    color: var(--text-secondary);
-    margin-bottom: 25px;
-}
-
-/* עיצוב ה-Select של הגיל */
-.filter-wrapper {
-    position: relative;
+.fun-subtitle {
+    font-size: 1.2rem;
+    color: #555;
+    background-color: rgba(255,255,255,0.6);
     display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-top: 10px;
+}
+
+/* --- פילטר גיל מעוצב --- */
+.filter-wrapper {
+    margin-top: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-label {
+    font-weight: 700;
+    color: var(--primary-pop);
+}
+
+.select-container {
+    position: relative;
 }
 
 .age-select {
     appearance: none;
-    background-color: white;
-    border: 1px solid #e5e7eb;
+    border: 2px solid var(--secondary-pop);
+    background: white;
     padding: 10px 40px 10px 20px;
     border-radius: 50px;
-    font-family: 'Rubik', sans-serif;
-    font-size: 0.95rem;
-    color: var(--text-main);
-    cursor: pointer;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    transition: all 0.2s;
-    outline: none;
-    min-width: 150px;
-}
-
-.age-select:hover, .age-select:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.15);
-}
-
-.filter-label {
-    margin-left: 10px;
+    font-size: 1rem;
     font-weight: 500;
-    color: var(--text-secondary);
+    color: var(--text-dark);
+    cursor: pointer;
+    box-shadow: 4px 4px 0px rgba(78, 205, 196, 0.4); /* צל קשיח */
+    transition: all 0.2s;
 }
 
-/* --- Thoughts Grid --- */
+.age-select:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px rgba(78, 205, 196, 0.4);
+}
+
+.custom-arrow {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary-pop);
+    pointer-events: none;
+}
+
+/* --- כרטיסים (Grid) --- */
 .thoughts-grid {
     display: grid;
-    /* רספונסיביות חכמה: כרטיסים ברוחב מינימלי של 300px */
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 30px;
+    /* 3 עמודות בדיוק */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
 }
 
-/* --- Card Design --- */
+/* --- כרטיס בודד - עיצוב "בועה" --- */
 .thought-card {
-    background-color: var(--card-bg);
-    border-radius: 16px;
-    border: 1px solid #f3f4f6; /* גבול עדין מאוד */
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-    overflow: hidden;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: white;
+    border-radius: 24px; /* פינות עגולות מאוד */
+    padding: 20px;
+    /* אפקט צללית צבעונית */
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0,0,0,0.02);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* אפקט קפיצי */
+    cursor: pointer;
     display: flex;
     flex-direction: column;
-    position: relative;
+    border: 2px solid transparent;
 }
 
 .thought-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    border-color: #e0e7ff;
+    transform: translateY(-8px) scale(1.02);
+    /* מסגרת צבעונית בהובר */
+    border-color: var(--primary-pop);
+    box-shadow: 0 15px 30px -5px rgba(255, 107, 107, 0.2);
 }
 
-/* Card Header (User Info) */
+/* כותרת כרטיס */
 .card-header {
     display: flex;
     align-items: center;
-    padding: 16px;
-    border-bottom: 1px solid #f9fafb;
+    margin-bottom: 15px;
 }
 
 .user-avatar {
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
+    border: 3px solid var(--accent-yellow);
     object-fit: cover;
-    border: 2px solid white;
-    box-shadow: 0 0 0 2px #e0e7ff; /* טבעת מסביב לתמונה */
-    margin-left: 12px;
-}
-
-.user-info {
-    display: flex;
-    flex-direction: column;
 }
 
 .username {
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--text-main);
-}
-
-.post-date { /* אם תרצי להוסיף תאריך בעתיד */
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-}
-
-/* Card Content */
-.card-content {
-    padding: 16px;
-    flex-grow: 1; /* ממלא את המקום הפנוי */
-    display: flex;
-    flex-direction: column;
-}
-
-.thought-title {
-    font-size: 1.25rem;
+    margin-right: 10px; /* RTL */
     font-weight: 700;
-    color: var(--text-main);
-    margin: 0 0 8px 0;
-    line-height: 1.3;
+    color: var(--text-dark);
+}
+
+/* תוכן */
+.thought-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    color: var(--text-dark);
 }
 
 .thought-description {
-    font-size: 0.95rem;
-    color: var(--text-secondary);
+    color: #666;
     line-height: 1.6;
-    margin-bottom: 16px;
-    /* קיצוץ טקסט ארוך מידי (3 שורות) */
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    /* קיצוץ שורות */
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
-/* Image Wrapper */
+/* תמונה */
 .image-wrapper {
-    width: 100%;
-    height: 180px;
-    border-radius: 12px;
+    border-radius: 16px;
     overflow: hidden;
-    margin-top: auto; /* דוחף את התמונה למטה אם יש רווח */
-    background-color: #f3f4f6;
+    height: 180px;
+    background-color: #f0f0f0;
+    margin-top: auto;
 }
 
 .thought-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 0.4s;
 }
 
 .thought-card:hover .thought-image {
-    transform: scale(1.05); /* זום עדין לתמונה בהובר */
+    transform: scale(1.1);
 }
 
-/* Card Footer */
+/* פוטר */
 .card-footer {
-    padding: 12px 16px;
-    background-color: #ffffff;
-    border-top: 1px solid #f3f4f6;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px dashed #eee; /* קו מקווקו */
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
 }
 
-/* Like Button */
+/* כפתור לייק */
 .like-btn {
-    background: none;
+    background: #fff0f0;
     border: none;
+    padding: 8px 12px;
+    border-radius: 12px;
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    transition: color 0.2s;
-    padding: 6px;
-    border-radius: 8px;
+    gap: 5px;
+    color: var(--primary-pop);
+    font-weight: 700;
+    transition: background 0.2s;
 }
 
 .like-btn:hover {
-    background-color: #fef2f2;
-    color: #ef4444;
+    background: #ffe0e0;
 }
 
-.like-btn span {
-    font-size: 1.2rem; /* גודל הלב */
-}
-
-/* Read More Button */
-.read-more-btn {
-    background-color: transparent;
-    color: var(--primary-color);
-    border: 1px solid transparent;
+/* כפתור כניסה */
+.fun-button {
+    background: var(--secondary-pop);
+    color: white;
+    border: none;
     padding: 8px 16px;
-    border-radius: 50px;
-    font-weight: 500;
+    border-radius: 20px;
+    font-weight: 700;
     font-size: 0.9rem;
     cursor: pointer;
-    transition: all 0.2s;
+    box-shadow: 0 4px 0 #3dbbb3; /* צל תלת מימדי */
+    transition: all 0.1s;
 }
 
-.read-more-btn:hover {
-    background-color: #eef2ff;
-    border-color: #c7d2fe;
+.fun-button:hover {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #3dbbb3;
 }
 
-/* Empty State */
+/* הודעה ריקה */
 .no-thoughts {
-    text-align: center;
     grid-column: 1 / -1;
-    padding: 50px;
-    color: var(--text-secondary);
-    font-size: 1.2rem;
+    text-align: center;
     background: white;
-    border-radius: 16px;
-    border: 1px dashed #e5e7eb;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.05);
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #888;
 }
 
-/* Responsive Fix for Sidebar Space */
-@media (max-width: 768px) {
+/* --- רספונסיביות --- */
+@media (max-width: 1100px) {
+    .thoughts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
     .home-container {
-        padding: 80px 20px 40px 20px; /* במובייל פחות מרווח בצד */
+        padding-right: 90px;
+    }
+}
+
+@media (max-width: 700px) {
+    .thoughts-grid {
+        grid-template-columns: 1fr;
+    }
+    .home-container {
+        padding: 80px 15px;
     }
 }

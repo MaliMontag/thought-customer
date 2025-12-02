@@ -1,77 +1,98 @@
-<!-- כותרת -->
-<!-- <h1 class="account-title">My Account</h1>
-
-
-@if(user)
-{
-<div>{{user.userName}}</div>
-}
-<h2>My thoughts:</h2>
-@if(myThoughts!= null){
-@for(x of myThoughts; track x.id){
-<div>
-    <h3>{{x.title}}</h3>
-    <p>{{x.desc}}</p>
-    @if(x.image){
-    <div class="image-wrapper">
-        <img [src]="getImageUrl(x.image)" alt="תמונת הגיג" class="thought-image" />
-    </div> }
-    @else {}
+<!-- אנימציית רקע -->
+<div class="background-decorations">
+    <span>👤</span><span>📝</span><span>⚙️</span><span>💡</span>
+    <span>🎨</span><span>💭</span><span>🎈</span><span>🔑</span>
 </div>
-<button (click)="showDetails(x)">watch</button>
-}
-}
 
-@else{
-<h2>Please log in to see your account details.</h2>
-} -->
 <div class="my-account-container">
     
-    <section class="account-main-content">
-        
-        <h1 class="account-title">My Account</h1>
-        
-        @if(user) {
-            <div class="account-info-box">
-                <div class="info-label">שם משתמש:</div>
-                <div class="info-content">{{user.userName}}</div>
-                </div>
+    @if(user) {
+        <!-- חלק עליון: כרטיס פרופיל -->
+        <div class="profile-hero">
+            <div class="profile-avatar-wrapper">
+                <!-- שימוש בתמונה או ברירת מחדל -->
+                 <!-- כאן הנחתי שאין תמונה ב-USER אלא אם כן תגידי אחרת, אפשר להשתמש בפונקציה שלך -->
+                 @if(user.image) {
+                     <img [src]="getImageUrl(user.image)" alt="פרופיל" class="profile-avatar">
+                 } @else {
+                     <img src="assets/images/profile-image.png" alt="פרופיל" class="profile-avatar">
+                 }
+            </div>
+            <div class="profile-info">
+                <h1>{{ user.userName }}</h1>
+                <span class="profile-badge">חבר בקהילה</span>
+            </div>
+        </div>
 
-            <h2 class="sidebar-widget-title">My thoughts:</h2>
+        <!-- מבנה גריד: תוכן עיקרי + סרגל צד -->
+        <div class="content-grid">
             
-            @if(myThoughts != null && myThoughts.length > 0){
-                @for(x of myThoughts; track x.id){
-                    <div class="sidebar-widget"> <h3>{{x.title}}</h3>
-                        <p>{{x.desc}}</p>
-                        
-                        @if(x.image){
-                            <div class="image-wrapper">
-                                <img [src]="getImageUrl(x.image)" alt="תמונת הגיג" class="thought-image" />
-                            </div>
+            <!-- עמודה ראשית: ההגיגים שלי -->
+            <section class="main-column">
+                <h2 class="section-title">
+                    <span class="material-icons">lightbulb</span>
+                    ההגיגים שלי
+                </h2>
+
+                @if(myThoughts != null && myThoughts.length > 0){
+                    <div class="thoughts-list">
+                        @for(x of myThoughts; track x.id){
+                            <article class="thought-card-mini">
+                                <!-- תמונה (אם יש) -->
+                                @if(x.image){
+                                    <div class="card-image-wrap">
+                                        <img [src]="getImageUrl(x.image)" class="card-img" alt="תמונה">
+                                    </div>
+                                }
+                                
+                                <div class="card-content">
+                                    <h3>{{ x.title }}</h3>
+                                    <p>{{ x.desc }}</p>
+                                    <button class="view-btn" (click)="showDetails(x)">
+                                        צפה בהגיג 👈
+                                    </button>
+                                </div>
+                            </article>
                         }
-                        @else {}
-                        
-                        <button class="edit-button" (click)="showDetails(x)">watch</button>
+                    </div>
+                } @else {
+                    <div class="empty-state">
+                        <p>עדיין לא שיתפת שום הגיג...</p>
+                        <p>זה הזמן להתחיל! ✍️</p>
                     </div>
                 }
-            } @else {
-                <p>No thoughts found yet.</p>
-            }
+            </section>
 
-        } @else {
-            <h2 class="loading-message">Please log in to see your account details.</h2>
-        }
-        
-    </section>
-
-    <aside class="sidebar-account">
-        <div class="sidebar-widget">
-            <h3 class="sidebar-widget-title">Quick Links</h3>
-            <ul>
-                <li><a [routerLink]="['/upload-thought']">הוסף הגיג חדש</a></li>
-                <li><a [routerLink]="['/settings']">הגדרות חשבון</a></li>
-            </ul>
+            <!-- עמודה צדדית: קישורים -->
+            <aside class="sidebar-column">
+                <div class="sidebar-box">
+                    <h3 class="section-title" style="font-size: 1.2rem; margin-bottom: 15px;">פעולות מהירות</h3>
+                    <ul class="quick-links">
+                        <li>
+                            <a [routerLink]="['/upload-thought']">
+                                <span class="material-icons">add_circle_outline</span>
+                                הוסף הגיג חדש
+                            </a>
+                        </li>
+                        <li>
+                            <a [routerLink]="['/']">
+                                <span class="material-icons">home</span>
+                                חזרה לדף הבית
+                            </a>
+                        </li>
+                        <!-- אפשר להוסיף בעתיד: הגדרות, החלפת סיסמה וכו' -->
+                    </ul>
+                </div>
+            </aside>
+            
         </div>
-    </aside>
+
+    } @else {
+        <!-- מצב טעינה או משתמש לא מחובר -->
+        <div class="loading-msg">
+            <p>טוען פרטי משתמש... ⏳</p>
+            <!-- או הודעה: "נא להתחבר כדי לצפות בפרופיל" -->
+        </div>
+    }
 
 </div>

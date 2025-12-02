@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Output } from '@angular/core';
 import { Responses } from '../models/responses.model';
 import { FormGroup, FormsModule } from '@angular/forms';
 import { ResponseService } from '../services/response.service';
@@ -12,28 +12,32 @@ import { Thought } from '../models/thought.model';
   styleUrl: './add-response.css',
 })
 export class AddResponse {
+  @Output() responseSaved = new EventEmitter<void>();
   response!: Responses;
   content: string = '';
-constructor(private responseService:ResponseService, private cdRef: ChangeDetectorRef){}
+  constructor(private responseService: ResponseService, private cdRef: ChangeDetectorRef) { }
   ngOnInit(): void {
-   this.response=new Responses();
-   this.response.thought= new Thought();
-   this.response.user = new Users();
+    this.response = new Responses();
+    this.response.thought = new Thought();
+    this.response.user = new Users();
   }
 
   sendResponse(): void {
-    this.response.content=this.content;
-    this.response.date=new Date();
+    if (!this.content.trim()) return; // מניעת שליחה ריקה
+    this.response.content = this.content;
+    this.response.date = new Date();
     // this.response.thought.id=Number(localStorage.getItem("thoughtId"));
-    this.response.thought.id=Number(window.location.pathname.split('/').pop());
-    this.response.user.id=Number(localStorage.getItem("userId"));
+    this.response.thought.id = Number(window.location.pathname.split('/').pop());
+    this.response.user.id = Number(localStorage.getItem("userId"));
     this.responseService.uploadResponse(this.response).subscribe({
       next: (res) => {
         console.log('Response uploaded successfully:', res);
         alert("Response uploaded successfully");
         console.log(this.response.thought.id);
-        this.content='';
-                this.cdRef.detectChanges();
+        this.content = '';
+        this.responseSaved.emit();
+
+        this.cdRef.detectChanges();
 
       },
       error: (err) => {

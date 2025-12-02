@@ -3,8 +3,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap');
 
 :host {
-    --sidebar-closed-width: 70px;
-    --sidebar-open-width: 260px;
+    /* --- הקטנו את המידות כאן --- */
+    --sidebar-closed-width: 60px; /* היה 70px */
+    --sidebar-open-width: 220px; /* היה 260px */
+
     --primary-color: #4f46e5;
     --bg-color: #f3f4f6;
     --surface-color: #ffffff;
@@ -15,20 +17,27 @@
 /* --- Sidebar Base --- */
 .right-sidebar-section {
     position: fixed;
-    top: 64px; /* מתחת להדר */
+    top: 64px;
+    /* מתחת להדר */
     right: 0;
     bottom: 0;
-    width: var(--sidebar-closed-width); /* רוחב התחלתי - סגור */
+    width: var(--sidebar-closed-width);
+    /* רוחב התחלתי - סגור */
     background: var(--surface-color);
-    box-shadow: -2px 0 10px rgba(0,0,0,0.05);
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.05);
     border-left: 1px solid #e5e7eb;
     display: flex;
     flex-direction: column;
-    padding: 16px 10px; /* צמצמנו ריווח צדדי */
+    padding: 16px 10px;
+    /* צמצמנו ריווח צדדי */
     gap: 10px;
-    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* אנימציה חלקה */
-    overflow-x: hidden; /* מונע גלילה אופקית בזמן האנימציה */
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* אנימציה חלקה */
+    overflow-x: hidden;
+    /* מונע גלילה אופקית בזמן האנימציה */
     z-index: 100;
+    overflow: visible !important;
+    /* שינוי חשוב לסרגל הצדדי כדי שהחלונית תוכל לצאת החוצה */
 }
 
 /* --- מצב פתוח (Expanded) --- */
@@ -39,7 +48,8 @@
 
 /* --- כפתור טוגל (המבורגר) --- */
 .toggle-menu-btn {
-    align-self: flex-start; /* או center תלוי בטעם */
+    align-self: flex-start;
+    /* או center תלוי בטעם */
     background: transparent;
     border: none;
     cursor: pointer;
@@ -50,9 +60,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px; 
+    width: 40px;
     height: 40px;
 }
+
 .toggle-menu-btn:hover {
     background-color: #f3f4f6;
 }
@@ -61,18 +72,22 @@
 .sidebar-item {
     display: flex;
     align-items: center;
-    gap: 16px; /* רווח בין האייקון לטקסט */
+    /* שינוי כאן: רווח בין האייקון לטקסט */
+    gap: 12px;
     height: 48px;
-    padding: 0 10px; /* ריפוד פנימי */
+    /* שינוי כאן: ריפוד פנימי */
+    padding: 0 8px;
     border-radius: 12px;
     border: none;
     background: transparent;
     color: var(--text-color);
     cursor: pointer;
     font-family: inherit;
-    font-size: 1rem;
+    /* שינוי כאן: טקסט טיפה יותר קטן */
+    font-size: 0.9rem;
     transition: all 0.2s;
-    white-space: nowrap; /* מונע שבירת שורות */
+    white-space: nowrap;
+    /* מונע שבירת שורות */
     width: 100%;
 }
 
@@ -87,6 +102,7 @@
     color: var(--primary-color);
     font-weight: 500;
 }
+
 .upload-button:hover {
     background-color: var(--primary-color);
     color: white;
@@ -97,7 +113,7 @@
 .right-sidebar-section .label {
     opacity: 0;
     width: 0;
-    display: none; 
+    display: none;
     pointer-events: none;
 }
 
@@ -110,8 +126,15 @@
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateX(10px); }
-    to { opacity: 1; transform: translateX(0); }
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 /* קו מפריד */
@@ -123,182 +146,17 @@
 
 /* אייקונים */
 .material-icons {
-    font-size: 24px;
-    min-width: 24px; /* שומר שהאייקון לא יתכווץ */
+    /* שינוי כאן: הקטנת האייקונים טיפה */
+    font-size: 22px;
+    min-width: 22px;
+    /* שומר שהאייקון לא יתכווץ */
     text-align: center;
-}
-
-/* Header עליון - רק התאמה קטנה */
-.top-header-section {
-    height: 64px;
-    background: white;
-    border-bottom: 1px solid #e5e7eb;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end; /* כפתורים בצד שמאל */
-    padding: 0 24px;
-}
-.top-header-section .action-button {
-    margin-right: 12px;
-    padding: 8px 16px;
-    border: none;
-    background: transparent;
-    font-weight: 500;
-    cursor: pointer;
-}
-
-/* טעינת האייקונים של גוגל */
-@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
-@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap');
-
-:host {
-    --sidebar-closed-width: 70px;
-    --sidebar-open-width: 260px;
-    --primary-color: #4f46e5;
-    --bg-color: #f3f4f6;
-    --surface-color: #ffffff;
-    --text-color: #374151;
-    font-family: 'Rubik', sans-serif;
-}
-
-/* --- Sidebar Base --- */
-.right-sidebar-section {
-    position: fixed;
-    top: 64px; /* מתחת להדר */
-    right: 0;
-    bottom: 0;
-    width: var(--sidebar-closed-width); /* רוחב התחלתי - סגור */
-    background: var(--surface-color);
-    box-shadow: -2px 0 10px rgba(0,0,0,0.05);
-    border-left: 1px solid #e5e7eb;
-    display: flex;
-    flex-direction: column;
-    padding: 16px 10px; /* צמצמנו ריווח צדדי */
-    gap: 10px;
-    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* אנימציה חלקה */
-    overflow-x: hidden; /* מונע גלילה אופקית בזמן האנימציה */
-    z-index: 100;
-}
-
-/* --- מצב פתוח (Expanded) --- */
-.right-sidebar-section.expanded {
-    width: var(--sidebar-open-width);
-    padding: 16px 20px;
-}
-
-/* --- כפתור טוגל (המבורגר) --- */
-.toggle-menu-btn {
-    align-self: flex-start; /* או center תלוי בטעם */
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    color: var(--text-color);
-    padding: 8px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px; 
-    height: 40px;
-}
-.toggle-menu-btn:hover {
-    background-color: #f3f4f6;
-}
-
-/* --- עיצוב הפריטים בסרגל --- */
-.sidebar-item {
-    display: flex;
-    align-items: center;
-    gap: 16px; /* רווח בין האייקון לטקסט */
-    height: 48px;
-    padding: 0 10px; /* ריפוד פנימי */
-    border-radius: 12px;
-    border: none;
-    background: transparent;
-    color: var(--text-color);
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 1rem;
-    transition: all 0.2s;
-    white-space: nowrap; /* מונע שבירת שורות */
-    width: 100%;
-}
-
-.sidebar-item:hover {
-    background-color: #eff6ff;
-    color: var(--primary-color);
-}
-
-/* כפתור העלאה - מיוחד */
-.upload-button {
-    background-color: #eef2ff;
-    color: var(--primary-color);
-    font-weight: 500;
-}
-.upload-button:hover {
-    background-color: var(--primary-color);
-    color: white;
-}
-
-/* --- טיפול בטקסט (Labels) --- */
-/* כשהסרגל סגור - הסתר את הטקסט */
-.right-sidebar-section .label {
-    opacity: 0;
-    width: 0;
-    display: none; 
-    pointer-events: none;
-}
-
-/* כשהסרגל פתוח - הצג טקסט */
-.right-sidebar-section.expanded .label {
-    display: block;
-    opacity: 1;
-    width: auto;
-    animation: fadeIn 0.3s ease-in;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateX(10px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-/* קו מפריד */
-.separator {
-    height: 1px;
-    background-color: #e5e7eb;
-    margin: 10px 0;
-}
-
-/* אייקונים */
-.material-icons {
-    font-size: 24px;
-    min-width: 24px; /* שומר שהאייקון לא יתכווץ */
-    text-align: center;
-}
-
-/* Header עליון - רק התאמה קטנה */
-.top-header-section {
-    height: 64px;
-    background: white;
-    border-bottom: 1px solid #e5e7eb;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end; /* כפתורים בצד שמאל */
-    padding: 0 24px;
-}
-.top-header-section .action-button {
-    margin-right: 12px;
-    padding: 8px 16px;
-    border: none;
-    background: transparent;
-    font-weight: 500;
-    cursor: pointer;
 }
 
 /* --- Account Wrapper (המיכל העוטף) --- */
 .account-wrapper {
-    position: relative; /* חובה כדי שהחלונית תתמקם ביחס אליו */
+    position: relative;
+    /* חובה כדי שהחלונית תתמקם ביחס אליו */
     width: 100%;
 }
 
@@ -307,10 +165,12 @@
     position: absolute;
     background-color: white;
     min-width: 180px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15); /* צללית יפה */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    /* צללית יפה */
     border-radius: 8px;
     padding: 8px 0;
-    z-index: 1000; /* שיהיה מעל הכל */
+    z-index: 1000;
+    /* שיהיה מעל הכל */
     border: 1px solid #e5e7eb;
     animation: fadeIn 0.2s ease-out;
 }
@@ -319,16 +179,21 @@
 .right-sidebar-section.expanded .account-dropdown {
     top: 100%; 
     right: 0;
-    margin-top: 5px;
-    width: 100%; /* רוחב מלא של הסרגל */
+    width: 100%;
+    margin-top: 0; /* ביטלנו את הרווח (היה 5px) כדי שהעכבר יעבור חלק */
+    padding-top: 5px; /* הוספנו ריפוד פנימי במקום רווח חיצוני */
+    border-top: none; /* אופציונלי: למראה מחובר יותר */
 }
 
 /* מיקום כשהסרגל סגור (לצד הכפתור - "Flyout") */
 .right-sidebar-section:not(.expanded) .account-dropdown {
     top: 0;
-    right: 100%; /* נצמד לצד שמאל של הסרגל */
-    margin-right: 10px; /* רווח קטן */
-    width: 200px; /* רוחב קבוע */
+    right: 100%;
+    /* נצמד לצד שמאל של הסרגל */
+    margin-right: 0;
+    /* רווח קטן */
+    width: 200px;
+    /* רוחב קבוע */
 }
 
 /* --- Dropdown Items Design --- */
@@ -350,7 +215,8 @@
 
 .dropdown-item:hover {
     background-color: #f3f4f6;
-    color: #4f46e5; /* Primary Color */
+    color: #4f46e5;
+    /* Primary Color */
 }
 
 .dropdown-item .material-icons {
@@ -372,13 +238,108 @@
     margin: 4px 0;
 }
 
-/* שינוי חשוב לסרגל הצדדי כדי שהחלונית תוכל לצאת החוצה */
-.right-sidebar-section {
-    /* ... שאר ההגדרות הקודמות ... */
-    overflow: visible !important; /* חובה! אחרת החלונית תחתך */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-5px); }
-    to { opacity: 1; transform: translateY(0); }
+/* --- Top Header Styles --- */
+.top-header-section {
+    height: 64px;
+    background-color: rgba(255, 255, 255, 0.95);
+    /* לבן עם שקיפות קלה */
+    backdrop-filter: blur(10px);
+    /* אפקט זכוכית מודרני */
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* מרווח בין הלוגו לשאר האלמנטים */
+    padding: 0 24px;
+
+    /* קיבוע ההדר למעלה */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    /* שיהיה מעל הכל, אבל מתחת ל-Sidebar אם הוא נפתח מעליו */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Branding Area (Logo + Text) --- */
+.branding-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    /* רווח בין הלוגו לטקסט */
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.branding-area:hover {
+    opacity: 0.9;
+}
+
+/* --- Logo Design --- */
+.site-logo {
+    height: 42px;
+    /* גובה קבוע שמתאים להדר */
+    width: auto;
+    /* רוחב אוטומטי לשמירת פרופורציה */
+    object-fit: contain;
+
+    /* אפקטים ללוגו (אופציונלי) */
+    filter: drop-shadow(0 2px 4px rgba(79, 70, 229, 0.2));
+    /* צל סגול עדין */
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* אפקט קפיצה חמוד כשעוברים על הלוגו */
+.branding-area:hover .site-logo {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* --- Text Design --- */
+.text-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.site-title {
+    font-family: 'Rubik', sans-serif;
+    font-size: 1.5rem;
+    /* גודל פונט מרשים */
+    font-weight: 800;
+    /* עובי שמן */
+    margin: 0;
+    line-height: 1;
+
+    /* יצירת הגרדיאנט על הטקסט */
+    background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+    /* סגול לאינדיגו */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+
+    letter-spacing: -0.5px;
+    /* צמצום רווחים למראה הדוק */
+}
+
+.site-tagline {
+    font-size: 0.75rem;
+    color: #6b7280;
+    /* אפור */
+    font-weight: 500;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
 }

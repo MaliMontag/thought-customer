@@ -1,105 +1,76 @@
-<!-- <h1>all thoughts</h1>
-@if(listOfThoughts.length>0){
-    @for(x of listOfThoughts; track x.id){
-        <div>
-            <h3>{{x.title}}</h3>
-            <p>{{x.desc}}</p> -->
-<!--  -->
-<!-- @if(x.user.imagePath){
-               <img [src]="getImageUrl(x.user.imageP"
-               alt="user image" 
-               class="user-image"/>
-            } -->
-<!-- @if(x.image){
-               <img [src]="getImageUrl(x.image)" 
-         alt="thought image" 
-         class="thought-image"/>
-            }
-        </div>
-        <button (click)="showDetails(x)">watch</button>
-    }
-} -->
-
 <main class="home-container">
-    <header class="page-header">
-        <h1>לוח ההגיגים המרכזי 🧠</h1>
-        <p>חידות, בדיחות ורעיונות חדשים מהקהילה</p>
+    
+    <!-- אלמנטים דקורטיביים לרקע (סמיילים מרחפים) -->
+    <div class="background-decorations">
+        <span>😂</span><span>🧩</span><span>🎵</span><span>🤔</span>
+        <span>🤪</span><span>💡</span><span>🎈</span><span>🎨</span>
+    </div>
+<header>
+
+        <!-- פילטר גיל -->
+        <div class="filter-wrapper">
+            <span class="filter-label">למי זה מתאים?</span>
+            <div class="select-container">
+                <select class="age-select" (change)="filterByAge($event)">
+                    <option value="">לכולם  </option>
+                    @for (age of ageOptions; track age.id) {
+                    <option [value]="age.id">{{ age.ageName }}</option>
+                    }
+                </select>
+                <span class="material-icons custom-arrow">expand_more</span>
+            </div>
+        </div>
     </header>
 
-
-    <!-- <div class="categories-buttons">
-        @for (cat of categories; track cat.id) {
-        <button (click)="filterByCategory(cat.categoryName)">
-            {{ cat.categoryName }}
-        </button>
-        }@empty {
-        <p>אין קטגוריות להצגה</p>
-        } -->
-        <!-- <button (click)="showAll()">הצג הכל</button> -->
-    <!-- </div> -->
-
-
+    <!-- רשת הכרטיסים -->
     @if (displayedThoughts.length > 0) {
     <section class="thoughts-grid">
         @for (x of displayedThoughts; track x.id) {
-        <article class="thought-card" >
+        
+        <article class="thought-card" (click)="showDetails(x)">
+            <!-- כותרת הכרטיס -->
             <div class="card-header">
-                @if(x.userDTO.image!=null){
-                <img [src]="getImageUrl(x.userDTO.image)" alt="תמונת פרופיל" class="user-avatar">
-                }
-                @else {
-                {{x.userDTO.image}}
-                <img [src]="profileImageUrl" alt="תמונת ברירת מחדל" class="user-avatar">
+                @if(x.userDTO?.image){
+                    <img [src]="getImageUrl(x.userDTO.image)" alt="פרופיל" class="user-avatar">
+                } @else {
+                    <img [src]="profileImageUrl" alt="אורח" class="user-avatar">
                 }
                 <div class="user-info">
-                    <span class="username">{{ x.userDTO.userName || 'אנונימי' }}</span>
+                    <span class="username">{{ x.userDTO?.userName || 'אנונימי' }}</span>
                 </div>
             </div>
 
+            <!-- תוכן -->
             <div class="card-content">
                 <h3 class="thought-title">{{ x.title }}</h3>
                 <p class="thought-description">{{ x.desc }}</p>
 
                 @if (x.image) {
                 <div class="image-wrapper">
-                    <img [src]="getImageUrl(x.image)" alt="תמונת הגיג" class="thought-image" />
+                    <img [src]="getImageUrl(x.image)" alt="תמונה" class="thought-image" />
                 </div>
-                }
-                @else{
-
                 }
             </div>
 
+            <!-- פוטר -->
             <div class="card-footer">
-                <!-- <button (click)="checkLike()">❤️</button> -->
-                <button (click)="addLike(x.id)">❤️</button>
-                <p>{{x.likesList?.length}}</p>
-                <!-- <span class="interaction-count">{{ x.age.ageName }}</span> -->
+                <button class="like-btn" (click)="$event.stopPropagation(); addLike(x.id)">
+                    <span class="heart-icon">❤️</span> 
+                    <span class="like-count">{{x.likesList?.length || 0}}</span>
+                </button>
 
-
-                <button class="button" (click)="showDetails(x)">
-                    לצפייה ותגובה ➡️
+                <button class="fun-button">
+                    כנסו לראות 👈
                 </button>
             </div>
         </article>
         }
     </section>
     } @else {
-    <p class="no-thoughts">אין עדיין הגיגים להצגה. בוא והוסף אחד!</p>
+        <div class="no-thoughts">
+        <p>...טוען דברים חכמים ⏳</p>
+        </div>
     }
-
-
-    <div>
-        <label>סינון לפי גיל:</label>
-        <select (change)="filterByAge($event)">
-            <option value="">הצג הכל</option>
-
-            @for (age of ageOptions; track age.id) {
-            <option [value]="age.id">{{ age.ageName }}</option>
-            }
-        </select>
-    </div>
-
+    
    
-                    
 </main>

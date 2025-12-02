@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+:host {
+    display: block;
+    font-family: 'Rubik', sans-serif;
+    --primary-color: #ff6b6b; /* ורוד */
+    --secondary-color: #4ecdc4; /* טורקיז */
+    --text-color: #2d3436;
+    --bg-gray: #f7f9fc;
+}
+
+.response-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 5px;
+}
+
+/* כותרת קטנה */
+.response-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* איזור הקלט והכפתור */
+.input-wrapper {
+    display: flex;
+    align-items: flex-end; /* הכפתור יהיה למטה */
+    gap: 10px;
+    background: var(--bg-gray);
+    padding: 10px;
+    border-radius: 16px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+/* אפקט פוקוס לכל המסגרת */
+.input-wrapper:focus-within {
+    background: white;
+    border-color: var(--secondary-color);
+    box-shadow: 0 4px 10px rgba(78, 205, 196, 0.15);
+}
+
+/* שדה הטקסט */
+.response-input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    resize: none; /* ביטול אפשרות גרירה */
+    height: 60px; /* גובה התחלתי */
+    font-family: 'Rubik', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    outline: none;
+    line-height: 1.4;
+}
+
+.response-input::placeholder {
+    color: #a0aec0;
+}
+
+/* כפתור השליחה (עיגול) */
+.send-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), #ff8e8e);
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.send-btn:hover {
+    transform: scale(1.1) rotate(-10deg);
+    background: var(--primary-color);
+}
+
+.send-btn:active {
+    transform: scale(0.9);
+}
+
+.send-btn:disabled {
+    background: #cbd5e0;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.material-icons {
+    font-size: 20px;
+}
+
+/* במובייל - התאמה קלה */
+@media (max-width: 500px) {
+    .response-input {
+        font-size: 16px; /* מונע זום באייפון */
+    }
+}

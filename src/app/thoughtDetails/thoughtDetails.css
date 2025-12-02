@@ -1,226 +1,289 @@
-/* מבנה ראשי: קונטיינר רספונסיבי */
-.thought-details-container {
-    direction: rtl; /* עברית מימין לשמאל */
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 0 20px;
-    display: grid;
-    /* מחלק את הדף לשני טורים עבור מסכים גדולים: 
-       הטור הראשי תופס 3 יחידות והצדדי 1 יחידה */
-    grid-template-columns: 3fr 1fr; 
-    gap: 40px;
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+:host {
+    /* אותה פלטת צבעים מדף הבית */
+    --primary-pop: #ff6b6b; /* ורוד */
+    --secondary-pop: #4ecdc4; /* טורקיז */
+    --accent-yellow: #ffe66d; /* צהוב */
+    --text-dark: #2d3436;
+    --card-bg: #ffffff;
+    
+    font-family: 'Rubik', sans-serif;
+    display: block;
+    min-height: 100vh;
+    
+    /* רקע גרדיאנט */
+    background-image: linear-gradient(to top, #f3e7e9 0%, #e3eeff 99%, #e3eeff 100%);
+    background-attachment: fixed;
 }
 
-/* כותרת, תיאור ותמונה */
-.main-content {
-    /* מאפשר לתוכן הפנימי להימתח */
-    display: flex; 
-    flex-direction: column;
+/* --- רקע אימוג'ים (אותה אנימציה) --- */
+.background-decorations {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+}
+.background-decorations span {
+    position: absolute; font-size: 3rem; opacity: 0.15;
+    animation: float 20s infinite linear;
+}
+/* (אפשר להעתיק את הגדרות ה-nth-child מהקוד הקודם אם רוצים מיקומים מדויקים) */
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* --- Container --- */
+.details-page-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    /* מרווחים כדי שלא יוסתר ע"י ההדר והסרגל */
+    padding: 100px 280px 40px 140px; 
+    direction: rtl;
+    
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* יחס של 2/3 לתוכן ו-1/3 לתגובות */
+    gap: 30px;
+    align-items: start;
+}
+
+/* --- הכרטיס הראשי --- */
+.main-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 2px solid white;
+}
+
+/* כותרת ומחבר */
+.thought-header {
+    margin-bottom: 25px;
+    border-bottom: 2px dashed #eee;
+    padding-bottom: 20px;
 }
 
 .detail-title {
-    font-size: 2.5em;
-    font-weight: 700;
-    color: #333;
-    margin-bottom: 20px;
-    border-bottom: 2px solid #eee;
-    padding-bottom: 10px;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin: 0 0 15px 0;
+    line-height: 1.2;
 }
 
-.image-wrapper {
-    margin: 20px 0;
-    max-width: 100%;
-    /* יחס גובה-רוחב קבוע כדי שהפריסה לא תשתנה בטעינה */
-    aspect-ratio: 16 / 9; 
-    overflow: hidden;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-}
-
-.thought-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* חותך את התמונה להתאים למיכל */
-}
-
-.detail-desc {
-    font-size: 1.2em;
-    line-height: 1.6;
-    color: #555;
-    white-space: pre-wrap; /* שומר על מעברי שורה בתיאור */
-    margin-top: 20px;
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-}
-
-/* ספירת לייקים */
-.like-count {
-    font-size: 1.1em;
-    font-weight: bold;
-    color: #ff4155;
-    margin-top: 15px;
+.author-row {
     display: flex;
     align-items: center;
-}
-.like-icon {
-    margin-left: 5px;
-    font-size: 1.5em;
+    gap: 12px;
 }
 
-/* טור צדדי (Sidebar) */
-.sidebar-details {
-    padding-top: 10px;
-}
-
-.user-info-box {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 15px;
-    margin-bottom: 30px;
-    background-color: #fff;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-}
-
-.username-label {
-    font-size: 0.9em;
-    color: #999;
-    margin-bottom: 5px;
-}
-
-.username-content {
-    font-size: 1.1em;
-    font-weight: 600;
-    color: #007bff; /* צבע מותאם לנושא האתר */
-}
-
-.separator {
-    margin: 10px 0;
-    border: 0;
-    border-top: 1px dashed #eee;
-}
-
-.comments-section {
-    border: 1px solid #eee;
-    border-radius: 8px;
-    padding: 15px;
-    background-color: #fcfcfc;
-}
-
-.comments-header {
-    font-size: 1.3em;
-    color: #333;
-    margin-bottom: 10px;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 5px;
-}
-
-/* רספונסיביות למסכים קטנים (מובייל וטאבלט) */
-@media (max-width: 900px) {
-    .thought-details-container {
-        /* במקום שני טורים, מציג הכול בטור אחד */
-        grid-template-columns: 1fr; 
-        gap: 30px;
-    }
-    .main-content {
-        order: 1; /* מוודא שהתוכן הראשי יופיע לפני הצדדי */
-    }
-    .sidebar-details {
-        order: 2;
-    }
-}
-
-/* הודעת טעינה */
-.loading-message {
-    text-align: center;
-    font-size: 1.5em;
-    color: #999;
-    margin-top: 100px;
-}
-
-.user-avatar {
-    width: 38px;
-    height: 38px;
+.author-avatar {
+    width: 50px; height: 50px;
     border-radius: 50%;
-    margin-left: 10px;
+    border: 3px solid var(--accent-yellow);
     object-fit: cover;
-    border: 2px solid #a8c1f3; /* מסגרת קטנה לפרופיל */
 }
 
-.username {
-    font-weight: 600;
-    color: #0056b3; /* צבע כחול לאטרקטיביות */
-    font-size: 1em;
+.author-text {
+    display: flex;
+    flex-direction: column;
 }
 
-/* ------------------------------------------- */
-/* 1. עיצוב כפתור ה-Toggle של התגובה (צף) */
-/* ------------------------------------------- */
-.response-toggle-icon {
-  /* ממוקם קבוע ביחס לחלון הדפדפן */
-  position: fixed; 
-  bottom: 20px; 
-  right: 20px;  
-  z-index: 1000; /* ודא שהוא מעל הכל */
-
-  /* עיצוב בסיסי לכפתור */
-  padding: 12px 18px; /* קצת יותר אליפטי, פחות עגול מכפתור צ'אט */
-  border-radius: 30px; 
-  background-color: #5cb85c; /* צבע ירוק-חיובי */
-  color: white;
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  transition: background-color 0.3s, transform 0.2s;
+.author-name {
+    font-weight: 700; font-size: 1.1rem; color: var(--text-dark);
 }
 
-.response-toggle-icon:hover {
-  background-color: #4cae4c;
-  transform: translateY(-2px);
+.post-label {
+    font-size: 0.85rem; color: #888;
 }
 
-/* ------------------------------------------- */
-/* 2. עיצוב חלון התגובה הצף */
-/* ------------------------------------------- */
-.response-window {
-  /* ממוקם קבוע ביחס לחלון הדפדפן */
-  position: fixed; 
-  bottom: 80px; /* מעל הכפתור */
-  right: 20px;  
-  width: 320px; /* רוחב נוח לטופס */
-  height: auto; /* הגובה יותאם לתוכן של טופס התגובה */
-  max-height: 400px; /* גובה מקסימלי, למניעת גלישה */
-  z-index: 999; 
-  
-  /* עיצוב מראה חיצוני */
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
-  background-color: #f9f9f9;
-  padding: 15px;
-  /* מנגנון הסתרה CSS (יעבוד עם [hidden]) */
-  overflow: hidden; 
-  opacity: 1; /* כדי לאפשר אנימציה פשוטה */
-  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+/* תמונה */
+.image-frame {
+    width: 100%;
+    max-height: 300px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
-/* אם תרצה להוסיף אנימציה קלה ל-[hidden] */
-.response-window[hidden] {
-  display: block !important; /* דרישה לאנימציה עם [hidden] */
-  opacity: 0;
-  pointer-events: none; /* חוסם לחיצות כשהוא מוסתר */
-  transform: translateY(10px);
+.thought-full-image {
+    width: 100%; height: 100%; object-fit: cover;
 }
 
-/* ------------------------------------------- */
-/* 3. עדכון HTML עם שמות ה-Classes החדשים */
-/* ------------------------------------------- */
+/* טקסט */
+.thought-body {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #444;
+    white-space: pre-wrap;
+    margin-bottom: 30px;
+}
 
-/* תצטרך לשנות את ה-HTML שלך כך: */
-/* <button class="response-toggle-icon" (click)="toggleResponse()">
-...
-</button>
+/* כפתור לייק גדול */
+.big-like-btn {
+    background: #fff0f0;
+    border: 2px solid transparent;
+    color: var(--primary-pop);
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 10px;
+}
 
-<app-add-response [hidden]="!isResponseOpen" class="response-window"></app-add-response> 
-*/
+.big-like-btn:hover {
+    background: #ffe4e4;
+    border-color: #ffcccc;
+    transform: scale(1.02);
+}
+
+.heart-emoji { font-size: 1.5rem; }
+
+/* --- סרגל תגובות (צד שמאל) --- */
+.sidebar-card {
+    background: rgba(255, 255, 255, 0.8); /* קצת שקוף */
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 20px;
+    border: 1px solid white;
+    height: fit-content;
+    position: sticky;
+    top: 100px; /* נגלל עד נקודה מסוימת ונעצר */
+}
+
+.comments-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--secondary-pop);
+    margin: 0 0 20px 0;
+}
+
+.comments-list {
+    display: flex; flex-direction: column; gap: 15px;
+}
+
+/* בועת תגובה */
+.comment-bubble {
+    background: white;
+    padding: 15px;
+    border-radius: 16px;
+    border-bottom-right-radius: 2px; /* שייראה כמו בועת דיבור */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    border: 1px solid #f0f0f0;
+}
+
+.comment-header {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+}
+
+.comment-avatar {
+    width: 30px; height: 30px; border-radius: 50%; object-fit: cover;
+}
+
+.comment-author {
+    font-weight: 700; font-size: 0.9rem; color: var(--text-dark);
+}
+
+.comment-text {
+    font-size: 0.95rem; color: #555; margin: 0; line-height: 1.4;
+}
+
+.no-comments {
+    text-align: center; color: #999; padding: 20px;
+    border: 2px dashed #ddd; border-radius: 12px;
+}
+
+/* --- כפתור הוספת תגובה (Floating) --- */
+.add-response-fab {
+    position: fixed;
+    bottom: 110px; left: 60px; /* צד ימין למטה */
+    background: var(--secondary-pop); /* טורקיז */
+    color: white;
+    border: none;
+    border-radius: 50px; /* אליפסה */
+    padding: 15px 25px;
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 1rem;
+    box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.add-response-fab:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: #3dbbb3;
+}
+
+.add-response-fab.active {
+    background: var(--text-dark);
+    padding: 15px; /* הופך לעיגול כשזה רק X */
+    border-radius: 50%;
+}
+.add-response-fab.active .fab-label {
+    display: none;
+}
+
+/* --- חלונית הוספת תגובה --- */
+.response-window-wrapper {
+    position: sticky;
+    bottom: 100px; left: 30px;
+    width: 350px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    z-index: 99;
+    padding: 5px;
+    
+    /* אנימציה */
+    opacity: 0; transform: translateY(20px) scale(0.9);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.response-window-wrapper.open {
+    opacity: 1; transform: translateY(0) scale(1);
+    pointer-events: all;
+}
+
+/* טעינה */
+.loading-state {
+    text-align: center; font-size: 2rem; color: #aaa; margin-top: 100px; font-weight: bold;
+}
+
+/* רספונסיביות */
+@media (max-width: 700px) {
+    .details-page-container {
+       position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    /* הריפוד השתנה: ריפוד שמאלי (140px) הוקטן ל-20px */
+    padding: 100px 20px 40px 20px; 
+    direction: rtl;
+    
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: start;
+    }
+    
+    .sidebar-card {
+        position: static; /* ביטול ה-Sticky במובייל */
+    }
+    
+    .add-response-fab {
+        bottom: 20px; right: 20px;
+    }
+    
+    .response-window-wrapper {
+        right: 20px; left: 20px; width: auto;
+    }
+}

@@ -1,60 +1,68 @@
 <div class="header-container">
-    <!-- Header עליון -->
+    <!-- Top Header: לוגו וכותרת -->
     <div class="top-header-section">
-        <!-- אפשר להשאיר ריק או לשים לוגו -->
+        <div class="branding-area" routerLink="/">
+            <img src="assets/images/logo.gif" alt="לוגו" class="site-logo">
+            <div class="text-container">
+                <h1 class="site-title">רגע של שכל</h1>
+                <span class="site-tagline">חידות | שירים | בדיחות</span>
+            </div>
+        </div>
     </div>
 
-    <!-- Sidebar -->
-    <div class="right-sidebar-section" [class.expanded]="isSidebarOpen">
-
-        <!-- כפתור פתיחה/סגירה -->
+    <!-- Right Sidebar: תפריט צדדי -->
+    <!-- הוספנו (mouseleave) לסגירת הסרגל כשעוזבים אותו -->
+    <div class="right-sidebar-section" 
+         [class.expanded]="isSidebarOpen" 
+         (mouseleave)="closeSidebar()">
+        
+        <!-- כפתור המבורגר לפתיחה/סגירה -->
         <button class="toggle-menu-btn" (click)="toggleSidebar()">
             <span class="material-icons">{{ isSidebarOpen ? 'chevron_right' : 'menu' }}</span>
         </button>
 
-        <!-- איזור החשבון שלי -->
-        <div class="account-wrapper">
+        <!-- איזור החשבון שלי (Dropdown) -->
+        <!-- הוספנו (mouseenter) לפתיחה בריחוף ו-(mouseleave) לסגירה -->
+        <div class="account-wrapper" 
+             (mouseenter)="openAccountMenu()" 
+             (mouseleave)="closeAccountMenu()">
+            
             <button class="action-button sidebar-item" (click)="toggleAccountMenu()">
                 <span class="material-icons">person</span>
-                <span class="label">החשבון שלי</span>
-                <span class="material-icons arrow-icon label">arrow_drop_down</span>
+                <span class="label">{{ isLoggedIn ? 'שלום, משתמש' : 'החשבון שלי' }}</span>
+                <span class="material-icons arrow-icon label">expand_more</span>
             </button>
 
-            <!-- חלונית נפתחת עם התנאי החדש -->
-            @if (showAccountMenu) {
-            <div class="account-dropdown">
-
-                <!-- תנאי: אם המשתמש **לא** מחובר -->
+            <!-- החלונית שנפתחת -->
+             @if (showAccountMenu) {
+    <div class="account-dropdown" 
+         (mouseenter)="openAccountMenu()" 
+         (mouseleave)="closeAccountMenu()">
+         
+                <!-- אם לא מחובר -->
                 @if (!isLoggedIn) {
-                <button class="dropdown-item" (click)="signingIn()">
-                    <span class="material-icons">login</span>
-                    <span>Sign In</span>
-                </button>
-                <button class="dropdown-item" (click)="signingUp()">
-                    <span class="material-icons">person_add</span>
-                    <span>Sign Up</span>
-                </button>
-                }
-
-                <!-- אחרת (המשתמש כן מחובר) -->
+                    <button class="dropdown-item" (click)="signingIn()">
+                        <span class="material-icons">login</span>
+                        <span>Sign In</span>
+                    </button>
+                    <button class="dropdown-item" (click)="signingUp()">
+                        <span class="material-icons">person_add</span>
+                        <span>Sign Up</span>
+                    </button>
+                } 
+                <!-- אם מחובר -->
                 @else {
-                <!-- הודעה קטנה למשתמש (אופציונלי) -->
-                <div class="user-status-info">מחובר כעת</div>
-
-                <div class="divider"></div>
-
-                <button class="dropdown-item logout" (click)="signingOut()">
-                    <span class="material-icons">logout</span>
-                    <span>Sign Out</span>
-                </button>
+                    <div class="user-status-info">מחובר כעת</div>
+                    <button class="dropdown-item" (click)="myAccount()">
+                        <span class="material-icons">manage_accounts</span>
+                        <span>My Account</span>
+                    </button>
+                    <div class="divider"></div>
+                    <button class="dropdown-item logout" (click)="signingOut()">
+                        <span class="material-icons">logout</span>
+                        <span>Sign Out</span>
+                    </button>
                 }
-
-                <button class="dropdown-item" (click)="myAccount()">
-                    <span class="material-icons">my account</span>
-                    <span>My Account</span>
-                </button>
-
-
             </div>
             }
         </div>
@@ -64,38 +72,25 @@
             <span class="material-icons">add_circle</span>
             <span class="label">העלאת תוכן</span>
         </button>
-
+        
         <div class="separator"></div>
 
         <!-- קטגוריות -->
         <div class="category-buttons-container">
-            @for (cat of categories; track cat.id) {
-            <!-- <button class="category-button sidebar-item" (click)="filter(cat.categoryName)">
-                <span class="material-icons">label</span>
-                <span class="label">{{ cat.categoryName }}</span>
-            </button> -->
+            
+            <!-- כפתור "הצג הכל" -->
+            <button class="category-button sidebar-item" (click)="showAll()">
+                <span class="material-icons">all_inclusive</span>
+                <span class="label">הצג הכל</span>
+            </button>
 
+            <!-- רשימת הקטגוריות המלאה -->
+            @for (cat of categories; track cat.id) {
             <button class="category-button sidebar-item" (click)="filter(cat.categoryName)">
-                <!-- בחירת אייקון לפי שם הקטגוריה -->
-                <span class="material-icons">
-                    @switch (cat.categoryName) {
-                    @case ('פואמות') { music_note }
-                    @case ('שירים') { history_edu }
-                    @case ('חידות') { extension }
-                    @case ('בדיחות') { sentiment_very_satisfied }
-                    @default { label } <!-- אייקון ברירת מחדל -->
-                    }
-                </span>
+                <span class="material-icons">label</span>
                 <span class="label">{{ cat.categoryName }}</span>
             </button>
             }
-
-            <div class="category-buttons-container">
-                <button class="category-button sidebar-item" (click)="showAll()">
-                    <span class="material-icons">all_inclusive</span>
-                    <span class="label">הצג הכל</span>
-                </button>
-            </div>
         </div>
     </div>
 </div>

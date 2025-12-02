@@ -1,94 +1,98 @@
-<!-- @if (thought) {
-<div class="thought-details-card">
-    <h1 class="detail-title">{{ thought.title }}</h1>
-    <p class="detail-desc">{{ thought.desc }}</p>
-    @if (thought.image) {
-    <div class="image-wrapper">
-        <img [src]="getImageUrl(thought.image)" alt="תמונת הגיג" class="thought-image" />
-    </div>
-    }
-    @else {
-        <h4>no image</h4>
-    }
+<!-- אנימציית רקע (כמו בדף הבית) -->
+<div class="background-decorations">
+    <span>😂</span><span>🧩</span><span>🎵</span><span>🤔</span>
+    <span>🤪</span><span>💡</span><span>🎈</span><span>🎨</span>
 </div>
-} @else {
-<p class="loading-message">...טוען פרטי הגיג</p>
-} -->
 
 @if (thought) {
-<div class="thought-details-container">
+<div class="details-page-container">
 
-    <section class="main-content">
-        <h1 class="detail-title">{{ thought.title }}</h1>
+    <!-- תוכן ראשי (ההגיג עצמו) -->
+    <section class="main-card">
+        
+        <header class="thought-header">
+            <h1 class="detail-title">{{ thought.title }}</h1>
+            
+            <!-- פרטי מחבר -->
+            <div class="author-row">
+                @if(thought.userDTO.image){
+                    <img [src]="getImageUrl(thought.userDTO.image)" alt="פרופיל" class="author-avatar">
+                } @else {
+                    <img [src]="profileImageUrl" alt="אורח" class="author-avatar">
+                }
+                <div class="author-text">
+                    <span class="author-name">{{ thought.userDTO.userName || 'אנונימי' }}</span>
+                    <span class="post-label"></span>
+                </div>
+            </div>
+        </header>
 
+        <!-- תמונה -->
         @if (thought.image) {
-        <div class="image-wrapper">
-            <img [src]="getImageUrl(thought.image)" alt="תמונת הגיג" class="thought-image" />
+        <div class="image-frame">
+            <img [src]="getImageUrl(thought.image)" alt="תמונת הגיג" class="thought-full-image" />
         </div>
         }
-        @else {}
 
-        <div class="like-count">
-            <button class="like-icon" (click)="like()">❤️</button> 159K
+        <!-- טקסט ההגיג -->
+        <div class="thought-body">
+            <p class="detail-desc">{{ thought.desc }}</p>
         </div>
 
-        <p class="detail-desc">{{ thought.desc }}</p>
+        <!-- כפתור לייק גדול -->
+        <div class="actions-bar">
+            <button class="big-like-btn" (click)="like()">
+                <span class="heart-emoji">❤️</span> 
+                <span class="count-text">{{thought.likesList?.length || 0}} אהבו את זה</span>
+            </button>
+        </div>
 
     </section>
 
-    <aside class="sidebar-details">
-
-        <div class="user-info-box">
-            <p class="username-label">שם משתמש</p>
-            <div class="username-content">{{ thought.userDTO.userName || 'אנונימי' }}</div>
-              @if(thought.userDTO.image!=null){
-                <img [src]="getImageUrl(thought.userDTO.image)" 
-                             alt="תמונת פרופיל" 
-                             class="user-avatar" >
-                            }
-                            @else {
-                                <!-- {{thought.userDTO.image}} -->
-                                <img [src]="profileImageUrl" alt="תמונת ברירת מחדל" class="user-avatar">
-                            } 
-            <hr class="separator">
-        </div>
-
-        <div class="comments-section">
-            <h3 class="comments-header">תגובות</h3>
-            <div class="comments-placeholder">
-                @for(x of thought.responseList || []; track x.id){
-                <div class="comment-item">
-                    
-                    <p class="comment-username">{{ x.user.userName }}</p>
-                    @if(x.user.image!=null){
-                <img [src]="getImageUrl(x.user.image)" 
-                             alt="תמונת פרופיל" 
-                             class="user-avatar" >
-                            }
-                            @else {
-                                <!-- {{x.user.image}} -->
-                                <img [src]="profileImageUrl" alt="תמונת ברירת מחדל" class="user-avatar">
-                            } 
-                    <p class="comment-text">{{ x.content }}</p>
+    <!-- סרגל צד (תגובות) -->
+    <aside class="sidebar-card">
+        <h3 class="comments-title">מה חושבים על זה? 💬</h3>
+        
+        <div class="comments-list">
+            @for(x of thought.responseList || []; track x.id){
+            <div class="comment-bubble">
+                <div class="comment-header">
+                    @if(x.user?.image){
+                        <img [src]="getImageUrl(x.user.image)" class="comment-avatar">
+                    } @else {
+                        <img [src]="profileImageUrl" class="comment-avatar">
+                    }
+                    <span class="comment-author">{{ x.user?.userName || 'אורח' }}</span>
                 </div>
-                }
+                <p class="comment-text">{{ x.content }}</p>
             </div>
+            } @empty {
+                <div class="no-comments">
+                    <p>עדיין אין תגובות...<br>היו הראשונים להגיב! 👇</p>
+                </div>
+            }
+
+             <div class="response-window-wrapper" [class.open]="isResponseOpen">
+            <app-add-response></app-add-response>
+        </div>
         </div>
     </aside>
 
-    <!-- <button class="button" (click)="responsing(thought.id)">הוסף תגובה ➡️</button> -->
-<button class="chat-toggle-icon" (click)="toggleResponse()">
-  @if (!isResponseOpen) {
-    <span>הוסף תגובה ✍️</span>
-  } 
-  @else {
-    <span>❌ סגור</span>
-  }
-</button>
+    <!-- כפתור צף להוספת תגובה -->
+    <button class="add-response-fab" (click)="toggleResponse()" [class.active]="isResponseOpen">
+        @if (!isResponseOpen) {
+            <span class="material-icons">edit</span>
+            <span class="fab-label">הגב</span>
+        } @else {
+            <span class="material-icons">close</span>
+        }
+    </button>
 
-<app-add-response [hidden]="!isResponseOpen" class="chat-window"></app-add-response>
+  
 
 </div>
 } @else {
-<p class="loading-message">...טוען פרטי הגיג</p>
+    <div class="loading-state">
+        <p>...טוען דברים חכמים ⏳</p>
+    </div>
 }

@@ -150,7 +150,12 @@ export class HomePage implements OnInit {
       }
     });
   }
-  // checkLike(){
+  
 
-  // }
+   isChatOpen: boolean = false;
+
+  toggleChat() {
+    this.isChatOpen = !this.isChatOpen;
+  }
+  
 }

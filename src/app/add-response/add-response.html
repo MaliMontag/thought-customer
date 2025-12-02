@@ -1,5 +1,28 @@
-<div>
+<!-- <div>
     <label for="responseText">הוסף תגובה חדשה:</label>
     <input type="text" id="responseText" [(ngModel)]="content" placeholder="הקלד את תגובתך כאן" class="form-control" />
     <button (click)="sendResponse()">שליחת התגובה</button>
+</div> -->
+
+<div class="response-container">
+    
+    <label for="responseText" class="response-label">
+        <span class="material-icons">rate_review</span>
+        תגובה חדשה
+    </label>
+
+    <div class="input-wrapper">
+        <!-- השתמשתי ב-textarea במקום input כדי לאפשר ריבוי שורות -->
+        <textarea 
+            id="responseText" 
+            [(ngModel)]="content" 
+            placeholder="מה דעתך? כתוב כאן..." 
+            class="response-input"></textarea>
+        
+        <!-- כפתור שליחה עגול -->
+        <button class="send-btn" (click)="sendResponse()" [disabled]="!content.trim()" title="שלח תגובה">
+            <span class="material-icons">send</span>
+        </button>
+    </div>
+
 </div>

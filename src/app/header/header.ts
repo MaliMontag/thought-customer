@@ -10,6 +10,7 @@ import { UsersService } from '../services/users.service';
   styleUrl: './header.css',
 })
 export class Header {
+    private menuTimer: any;
 
   isSidebarOpen: boolean = true; // נניח שמתחיל פתוח
   showAccountMenu: boolean = false;
@@ -42,7 +43,6 @@ export class Header {
 
   toggleSidebar() {
     this.isSidebarOpen = !this.isSidebarOpen;
-    this.showAccountMenu = false; // סוגר את התפריט אם משנים את גודל הסרגל
 
   }
 
@@ -52,10 +52,12 @@ export class Header {
 
   signingIn() {
     this.router.navigate(['/sign-in']);
+    this.showAccountMenu = false;
   }
 
   signingUp() {
     this.router.navigate(['/sign-up']);
+    this.showAccountMenu = false;
   }
 
 
@@ -64,6 +66,8 @@ export class Header {
       next: (res) => {
         console.log("Signed out successfully", res);
         localStorage.removeItem("userId");
+         this.checkLoginStatus(); 
+    this.showAccountMenu = false; 
       },
       error: (err) => {
         console.log("Error signing out", err);
@@ -72,17 +76,47 @@ export class Header {
   }
   myAccount() {
     this.router.navigate(['/my-account']);
+    this.showAccountMenu = false;
   }
 
   uploadThought() {
     this.router.navigate(['/upload-thought']);
+    this.showAccountMenu = false;
   }
 
   filter(categoryName: string) {
     this.router.navigate(['/'], { queryParams: { categoryName: categoryName } });
+    this.showAccountMenu = false; 
+    
   }
 
   showAll(){
     this.router.navigate(['/']);
+        this.showAccountMenu = false; 
+
+  }
+
+    openAccountMenu() {
+    // אם הייתה פקודה לסגור - נבטל אותה כי המשתמש חזר/נכנס
+    if (this.menuTimer) {
+      clearTimeout(this.menuTimer);
+    }
+    this.showAccountMenu = true;
+  }
+
+   // פונקציה לסגירה (עם השהייה)
+  closeAccountMenu() {
+    // נחכה 200 מילי-שניות לפני שנסגור
+    this.menuTimer = setTimeout(() => {
+      this.showAccountMenu = false;
+    }, 200); // 200ms זה זמן מצוין - לא מהר מדי ולא לאט מדי
+  }
+
+    // עדכון גם לפונקציית סגירת הסרגל הראשי כדי שלא ייסגר בטעות בזמן שאת בתפריט
+   closeSidebar() {
+    // נסגור רק אם אנחנו לא בתוך תהליך של תפריט פתוח
+    if (this.isSidebarOpen && !this.showAccountMenu) {
+       this.isSidebarOpen = false;
+    }
   }
 }

@@ -1,69 +1,110 @@
-<div>
-    <div>
-        <h2>Upload Your Thought</h2>
-        @if(user){
+<!-- אנימציית רקע -->
+<div class="background-decorations">
+    <span>💡</span><span>📝</span><span>✨</span><span>🚀</span>
+    <span>🎨</span><span>💭</span><span>🧩</span><span>📸</span>
+</div>
+
+<div class="upload-container">
+    
+    <div class="upload-card">
+        
+        <!-- כותרת הטופס -->
+        <header class="form-header">
+            <h1 class="form-title">שתף את העולם! 🌍</h1>
+            <p class="form-subtitle">יש לך רעיון, שיר או בדיחה? זה המקום.</p>
+        </header>
+
+        @if(user) {
         <form [formGroup]="uploadThoughtForm" (ngSubmit)="uploading()">
-            <div>
-                <label for="title">:(Title) כותרת</label>
-                <input type="text" id="title" formControlName="title" placeholder="הכנס כותרת למחשבה שלך" />
-                @if(uploadThoughtForm.get('title')?.invalid && uploadThoughtForm.get('title')?.touched) {
-                <p class="validation-error">כותרת היא שדה חובה.</p>
-                }
-            </div>
-
-            <div>
-                <label for="desc">תיאור:(desc)</label>
-                <input type="text" id="desc" formControlName="desc" placeholder="הכנס את ההגיג שלך כאן" />
-                @if(uploadThoughtForm.get('desc')?.invalid && uploadThoughtForm.get('desc')?.touched) {
-                <p class="validation-error">תיאור הוא שדה חובה.</p>
-                }
-            </div>
-
-            <div>
-                <label for="image">תמונה</label>
-                <input type="file" id="image" (change)="OnFileSelected($event)">
-                <label for="image">
-                    @if (selectedFile) {
-                    <span>({{selectedFile.name}})</span>
-                    }
-                </label>
-            </div>
-
-            <div>
-                <label for="age">גיל:</label>
-                <select id="age" formControlName="age">
-                    <option value="">בחר גיל</option>
-                    @for (age of ageOptions; track age.id){
-                    <option [value]="age.id">{{ age.ageName }}</option>
-                    }
-                </select>
-
-                @if(uploadThoughtForm.get('age')?.invalid && uploadThoughtForm.get('age')?.touched) {
-                <p class="validation-error">נא לבחור גיל.</p>
-                }
-            </div>
-
-             <div>
-                <label for="category">קטגוריה:</label>
-                <select id="category" formControlName="category">
-                    <option value="">בחר קטגוריה</option>
-                    @for (category of categoryOptions; track category.id){
-                    <option [value]="category.id">{{ category.categoryName }}</option>
-                    }
-                </select>
-
-                @if(uploadThoughtForm.get('category')?.invalid && uploadThoughtForm.get('category')?.touched) {
-                <p class="validation-error">נא לבחור קטגוריה.</p>
-                }
-            </div>
             
+            <!-- כותרת -->
+            <div class="form-group">
+                <label for="title" class="form-label">כותרת ההגיג</label>
+                <input type="text" id="title" class="form-input" 
+                       formControlName="title" placeholder="תן כותרת..." />
+                
+                @if(uploadThoughtForm.get('title')?.invalid && uploadThoughtForm.get('title')?.touched) {
+                    <p class="validation-error">חובה לתת כותרת כדי שיידעו על מה מדובר.</p>
+                }
+            </div>
 
+            <!-- תיאור -->
+            <div class="form-group">
+                <label for="desc" class="form-label">תוכן ההגיג</label>
+                <textarea id="desc" class="form-textarea" 
+                          formControlName="desc" placeholder="כתוב כאן את כל מה שעולה לך לראש..."></textarea>
+                
+                @if(uploadThoughtForm.get('desc')?.invalid && uploadThoughtForm.get('desc')?.touched) {
+                    <p class="validation-error">אי אפשר להעלות הגיג ריק... כתוב משהו!</p>
+                }
+            </div>
 
+            <!-- שורת בחירה: גיל וקטגוריה -->
+            <div style="display: flex; gap: 15px;">
+                
+                <!-- גיל -->
+                <div class="form-group" style="flex: 1;">
+                    <label for="age" class="form-label">לאיזה גיל זה מתאים?</label>
+                    <select id="age" class="form-select" formControlName="age">
+                        <option value="" disabled selected>בחר גיל</option>
+                        @for (age of ageOptions; track age.id){
+                            <option [value]="age.id">{{ age.ageName }}</option>
+                        }
+                    </select>
+                    @if(uploadThoughtForm.get('age')?.invalid && uploadThoughtForm.get('age')?.touched) {
+                        <p class="validation-error">נא לבחור גיל יעד.</p>
+                    }
+                </div>
 
-            <button class="button" type="submit" [disabled]="uploadThoughtForm.invalid">להעלאת התוכן</button>
+                <!-- קטגוריה -->
+                <div class="form-group" style="flex: 1;">
+                    <label for="category" class="form-label">קטגוריה</label>
+                    <select id="category" class="form-select" formControlName="category">
+                        <option value="" disabled selected>בחר נושא</option>
+                        @for (category of categoryOptions; track category.id){
+                            <option [value]="category.id">{{ category.categoryName }}</option>
+                        }
+                    </select>
+                    @if(uploadThoughtForm.get('category')?.invalid && uploadThoughtForm.get('category')?.touched) {
+                        <p class="validation-error">בחר קטגוריה מתאימה.</p>
+                    }
+                </div>
+            </div>
+
+            <!-- העלאת תמונה מעוצבת -->
+            <div class="form-group">
+                <label class="form-label">הוסף תמונה (אופציונלי)</label>
+                
+                <div class="file-upload-wrapper">
+                    <!-- האינפוט האמיתי מוסתר -->
+                    <input type="file" id="image" class="hidden-file-input" 
+                           (change)="OnFileSelected($event)" accept="image/*">
+                    
+                    <div class="file-upload-content">
+                        <span class="material-icons upload-icon">cloud_upload</span>
+                        @if (selectedFile) {
+                            <span class="file-name">{{selectedFile.name}}</span>
+                            <span style="font-size: 0.8rem; color: #4ecdc4;">הקובץ נבחר בהצלחה! ✅</span>
+                        } @else {
+                            <span>גרור תמונה לכאן או לחץ לבחירה</span>
+                            <span style="font-size: 0.8rem;">PNG, JPG עד 5MB</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- כפתור שליחה -->
+            <button class="submit-btn" type="submit" [disabled]="uploadThoughtForm.invalid">
+                פרסם את ההגיג! 🚀
+            </button>
 
         </form>
-        } @else{
-        <h2>Please log in to upload a thought.</h2>}
+        } @else {
+            <div class="login-required">
+                <h2>היי, אורח! 👋</h2>
+                <p>כדי לשתף הגיגים, צריך להתחבר למערכת.</p>
+                <!-- אפשר להוסיף כפתור מעבר להתחברות -->
+            </div>
+        }
     </div>
 </div>
