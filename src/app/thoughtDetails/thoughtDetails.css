@@ -152,3 +152,75 @@
     color: #0056b3; /* צבע כחול לאטרקטיביות */
     font-size: 1em;
 }
+
+/* ------------------------------------------- */
+/* 1. עיצוב כפתור ה-Toggle של התגובה (צף) */
+/* ------------------------------------------- */
+.response-toggle-icon {
+  /* ממוקם קבוע ביחס לחלון הדפדפן */
+  position: fixed; 
+  bottom: 20px; 
+  right: 20px;  
+  z-index: 1000; /* ודא שהוא מעל הכל */
+
+  /* עיצוב בסיסי לכפתור */
+  padding: 12px 18px; /* קצת יותר אליפטי, פחות עגול מכפתור צ'אט */
+  border-radius: 30px; 
+  background-color: #5cb85c; /* צבע ירוק-חיובי */
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.response-toggle-icon:hover {
+  background-color: #4cae4c;
+  transform: translateY(-2px);
+}
+
+/* ------------------------------------------- */
+/* 2. עיצוב חלון התגובה הצף */
+/* ------------------------------------------- */
+.response-window {
+  /* ממוקם קבוע ביחס לחלון הדפדפן */
+  position: fixed; 
+  bottom: 80px; /* מעל הכפתור */
+  right: 20px;  
+  width: 320px; /* רוחב נוח לטופס */
+  height: auto; /* הגובה יותאם לתוכן של טופס התגובה */
+  max-height: 400px; /* גובה מקסימלי, למניעת גלישה */
+  z-index: 999; 
+  
+  /* עיצוב מראה חיצוני */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  background-color: #f9f9f9;
+  padding: 15px;
+  /* מנגנון הסתרה CSS (יעבוד עם [hidden]) */
+  overflow: hidden; 
+  opacity: 1; /* כדי לאפשר אנימציה פשוטה */
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* אם תרצה להוסיף אנימציה קלה ל-[hidden] */
+.response-window[hidden] {
+  display: block !important; /* דרישה לאנימציה עם [hidden] */
+  opacity: 0;
+  pointer-events: none; /* חוסם לחיצות כשהוא מוסתר */
+  transform: translateY(10px);
+}
+
+/* ------------------------------------------- */
+/* 3. עדכון HTML עם שמות ה-Classes החדשים */
+/* ------------------------------------------- */
+
+/* תצטרך לשנות את ה-HTML שלך כך: */
+/* <button class="response-toggle-icon" (click)="toggleResponse()">
+...
+</button>
+
+<app-add-response [hidden]="!isResponseOpen" class="response-window"></app-add-response> 
+*/

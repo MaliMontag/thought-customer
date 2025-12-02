@@ -8,13 +8,22 @@ import { ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { ChangeDetectorRef } from '@angular/core';
 import { LikesService } from '../services/likes.service';
+import { AddResponse } from "../add-response/add-response";
 @Component({
   selector: 'app-thought-details',
-  imports: [CommonModule, RouterOutlet],
+  imports: [CommonModule, RouterOutlet, AddResponse],
   templateUrl: './thoughtDetails.html',
   styleUrl: './thoughtDetails.css',
 })
 export class ThoughtDetails implements OnInit {
+
+  isResponseOpen: boolean = false;
+
+  toggleResponse(): void {
+    this.isResponseOpen = !this.isResponseOpen;
+      console.log('response status: ', this.isResponseOpen? 'Open':'Closed');
+
+  }
 
   constructor(private _thoughtService: ThoughtService, private route: ActivatedRoute, private sanitizer: DomSanitizer, private router: Router, private cdRef: ChangeDetectorRef, private likesService: LikesService) { }
 
@@ -31,7 +40,6 @@ export class ThoughtDetails implements OnInit {
           this.thought = res;
           console.log(this.thought);
           console.log("blaaaa");
-          //  debugger;
           console.log(this.thought.responseList);
 
 
@@ -54,7 +62,7 @@ export class ThoughtDetails implements OnInit {
 
   responsing(thoughtId: number) {
     localStorage.setItem("thoughtId", thoughtId.toString());
-    this.router.navigate(['/add-response']);
+    this.router.navigate(['/add-response', thoughtId]);
   }
   //אני פה
   //בשגיאה שלי היא בשרת בפונקצית הוספת לייק

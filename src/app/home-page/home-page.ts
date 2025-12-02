@@ -11,10 +11,11 @@ import { Category } from '../models/category.model';
 import { UsersService } from '../services/users.service';
 import { LikesService } from '../services/likes.service';
 import { Likes } from '../models/likes.model';
-
+import { ActivatedRoute } from '@angular/router';
+import { AiChat } from '../ai-chat/ai-chat';
 @Component({
   selector: 'app-home-page',
-  imports: [RouterModule, CommonModule],
+  imports: [RouterModule, CommonModule,AiChat],
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
 })
@@ -25,23 +26,25 @@ export class HomePage implements OnInit {
   categories: Category[] = [];
   ageOptions: Age[] = [];
   profileImageUrl: string = "assets/images/profile-image.png";
-  id: number =1
+    chatImageUrl: string = "assets/images/chat-image.png";
+
+  id: number = 1
   // id: number = Number(localStorage.getItem("userId"));
 
 
-  constructor(private service: ThoughtService, private sanitizer: DomSanitizer, private router: Router, private _ageService: AgeService, private _categoryService: CategoryService, private cdRef: ChangeDetectorRef, private _usersService: UsersService, private _likesService:LikesService) { }
-
+  constructor(private route: ActivatedRoute, private service: ThoughtService, private sanitizer: DomSanitizer, private router: Router, private _ageService: AgeService, private _categoryService: CategoryService, private cdRef: ChangeDetectorRef, private _usersService: UsersService, private _likesService: LikesService) { }
+  
   ngOnInit(): void {
+   
     this.service.getThoughts().subscribe({
       next: (data) => {
         console.log("thoughts came from server");
         //לרענן את התצוגה
         this.displayedThoughts = data;
         this.listOfThoughts = data;
-                this.cdRef.detectChanges();
-        // debugger;
+        this.cdRef.detectChanges();
         console.log(data);
-        
+
         console.log("cccc");
         // console.log(this.displayedThoughts);
         // console.log(this.displayedThoughts[0].userDTO.image);
@@ -49,31 +52,34 @@ export class HomePage implements OnInit {
         if (this.displayedThoughts.length > 0 && this.displayedThoughts[0].userDTO) {
           console.log(this.displayedThoughts[0].userDTO.image);
           console.log(this.displayedThoughts[0].userDTO);
-      } else {
+        } else {
           console.log("המערך ריק או חסר userDTO בהגיג הראשון.");
-      }
+        }
       },
       error: (err) => {
         console.error('Error fetching thoughts', err);
       }
     });
-    this._categoryService.getCategories().subscribe({
-      next: (data) => {
-        console.log("categories came from server");
-        console.log(data[0].categoryName);
-        this.categories = data;
-        //לרענן את התצוגה
-        //this.cdRef.detectChanges();
-      },
-      error: (err) => {
-        console.error('Error fetching thoughts', err);
+
+//פילטור על פי קטגוריה מהנתיב
+     this.route.queryParamMap.subscribe(params => {
+      const filterStatus = params.get('categoryName');
+      if (filterStatus) {
+        console.log(filterStatus);
+        
+        // עשה משהו רק אם הנתון קיים
+        this.filterByCategory(filterStatus);
+      } else {
+        // התנהגות ברירת מחדל
+        this.showAll();
       }
     });
+
     this._ageService.getAges().subscribe({
       next: (ages: Age[]) => {
         this.ageOptions = ages;
         console.log(ages);
-        
+
       },
       error: (err: any) => {
         console.error('Error fetching ages:', err);
@@ -93,6 +99,8 @@ export class HomePage implements OnInit {
   }
 
   filterByCategory(categoryName: string) {
+    console.log("im filtering by category");
+    
     this.displayedThoughts = this.listOfThoughts.filter(
       t => t.categoryDTO.categoryName === categoryName
     );
@@ -112,6 +120,7 @@ export class HomePage implements OnInit {
 
 
   showAll() {
+    this.router.navigate(['/']);
     this.displayedThoughts = this.listOfThoughts;
   }
 
@@ -121,51 +130,25 @@ export class HomePage implements OnInit {
   }
 
 
-  signingIn() {
-    this.router.navigate(['/sign-in']);
-  }
 
-  signingUp() {
-    this.router.navigate(['/sign-up']);
-  }
-
-
-  signingOut(): void {
-        debugger;
-    this._usersService.signingOut().subscribe({
-      next: (res) => {
-        console.log("Signed out successfully", res);
-        localStorage.removeItem("userId");
-      },
-      error: (err) => {
-        console.log("Error signing out", err);
-      }
-    });
-  }
-  myAccount() {
-    this.router.navigate(['/my-account']);
-  }
-
-  uploadThought() {
-    this.router.navigate(['/upload-thought']);
-  }
 
   addLike(thoughtId: number) {
     const userId = Number(localStorage.getItem("userId"));
-    
-    const dataToSend={
+
+    const dataToSend = {
       thoughtId: thoughtId,
       userId: userId
     }
     this._likesService.addLike(dataToSend).subscribe({
       next: (res) => {
         console.log("Like added successfully", res);
+        this.cdRef.detectChanges();
         // אפשר לעדכן את הממשק כאן אם צריך
       },
       error: (err) => {
         console.log("Error adding like", err);
       }
-    }); 
+    });
   }
   // checkLike(){
 

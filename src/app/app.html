@@ -10,7 +10,71 @@
 <!-- <app-my-account></app-my-account> -->
  <!--  -->
 <!-- <app-not-found></app-not-found> -->
+ <app-header></app-header>
 <router-outlet></router-outlet>
  <!-- <app-upload-thought></app-upload-thought> -->
 <!-- <app-ai-chat></app-ai-chat> -->
 <!-- <app-add-response></app-add-response> -->
+<app-footer></app-footer>
+<!-- <button class="chat-toggle-icon" (click)="toggleChat()">
+  @if (!isChatOpen) {
+    <span>💬 פתח צ'אט</span>
+  } 
+  @else {
+    <span>❌ סגור צ'אט</span>
+  }
+</button>
+
+@if (isChatOpen) {
+  <app-ai-chat class="chat-window"></app-ai-chat>
+} -->
+<!-- <router-outlet></router-outlet> -->
+<!--  
+<button class="chat-toggle-icon" (click)="toggleChat()">
+  @if (!isChatOpen) {
+    <span>💬 פתח צ'אט</span>
+  } 
+  @else {
+    <span>❌ סגור צ'אט</span>
+  }
+</button>
+
+<app-ai-chat [hidden]="!isChatOpen" class="chat-window"></app-ai-chat> -->
+
+<!-- 
+ @if (!isChatOpen) {
+    <span>💬 פתח צ'אט</span>
+  } 
+  @else {
+    <span>❌ סגור צ'אט</span>
+  }
+<button>
+
+@if (isChatOpen) {
+  <app-ai-chat class="chat-window"></app-ai-chat>
+}  -->
+<!-- <router-outlet></router-outlet> -->
+<!--  
+<button class="chat-toggle-icon" (click)="toggleChat()">
+@if (!isChatOpen) {
+<span>💬 פתח צ'אט</span>
+}
+@else {
+<span>❌ סגור צ'אט</span>
+}
+</button> -->
+
+<!-- כפתור הצ'אט הצף -->
+<button class="ai-chat-fab" (click)="toggleChat()" [class.active]="isChatOpen">
+  <!-- אייקון המצב הסגור (רובוט) -->
+  <span class="material-icons icon-state icon-open">smart_toy</span>
+  
+  <!-- אייקון המצב הפתוח (סגירה) -->
+  <span class="material-icons icon-state icon-close">close</span>
+  
+  <!-- (אופציונלי) טולטיפ שיופיע בהובר -->
+  <span class="tooltip">AI Assistant</span>
+</button>
+
+<!-- חלונית הצ'אט עצמה -->
+<app-ai-chat [hidden]="!isChatOpen" class="chat-window-container"></app-ai-chat>

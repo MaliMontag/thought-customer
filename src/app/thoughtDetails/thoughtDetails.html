@@ -40,7 +40,7 @@
 
         <div class="user-info-box">
             <p class="username-label">שם משתמש</p>
-            <div class="username-content">@{{ thought.userDTO.userName || 'אנונימי' }}</div>
+            <div class="username-content">{{ thought.userDTO.userName || 'אנונימי' }}</div>
               @if(thought.userDTO.image!=null){
                 <img [src]="getImageUrl(thought.userDTO.image)" 
                              alt="תמונת פרופיל" 
@@ -76,7 +76,17 @@
         </div>
     </aside>
 
-    <button class="button" (click)="responsing(thought.id)">הוסף תגובה ➡️</button>
+    <!-- <button class="button" (click)="responsing(thought.id)">הוסף תגובה ➡️</button> -->
+<button class="chat-toggle-icon" (click)="toggleResponse()">
+  @if (!isResponseOpen) {
+    <span>הוסף תגובה ✍️</span>
+  } 
+  @else {
+    <span>❌ סגור</span>
+  }
+</button>
+
+<app-add-response [hidden]="!isResponseOpen" class="chat-window"></app-add-response>
 
 </div>
 } @else {

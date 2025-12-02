@@ -27,16 +27,16 @@
     </header>
 
 
-    <div class="categories-buttons">
+    <!-- <div class="categories-buttons">
         @for (cat of categories; track cat.id) {
         <button (click)="filterByCategory(cat.categoryName)">
             {{ cat.categoryName }}
         </button>
         }@empty {
         <p>אין קטגוריות להצגה</p>
-        }
-        <button (click)="showAll()">הצג הכל</button>
-    </div>
+        } -->
+        <!-- <button (click)="showAll()">הצג הכל</button> -->
+    <!-- </div> -->
 
 
     @if (displayedThoughts.length > 0) {
@@ -100,11 +100,6 @@
         </select>
     </div>
 
-
-
-    <button class="button" (click)="signingIn()">sign in</button>
-    <button class="button" (click)="signingUp()">sign up</button>
-    <button class="button" (click)="signingOut()">sign out</button>
-    <button class="button" (click)="myAccount()">החשבון שלי</button>
-    <button class="button" (click)="uploadThought()">העלאת תוכן</button>
+   
+                    
 </main>
