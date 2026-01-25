@@ -16,6 +16,8 @@
         <textarea 
             id="responseText" 
             [(ngModel)]="content" 
+            #responseInput
+            (keydown)="handleKeydown($event)"
             placeholder="מה דעתך? כתוב כאן..." 
             class="response-input"></textarea>
         

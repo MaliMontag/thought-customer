@@ -49,7 +49,7 @@ export class MyAccount implements OnInit {
             console.log("sss");
             console.log(this.user?.userName);
             console.log(this.user?.thoughtsList);
-            console.log(this.user?.thoughtsList[0].image);
+            console.log(this.user?.thoughtsList[0]?.image);
 
             //          this.cdr.detectChanges();
           },
@@ -61,7 +61,6 @@ export class MyAccount implements OnInit {
       this.thoughtService.getThoughtByUserId(this.userId).subscribe(
         {
           next: (res) => {
-            debugger;
             this.myThoughts = res;
             this.cdRef.detectChanges();
             console.log(this.myThoughts);

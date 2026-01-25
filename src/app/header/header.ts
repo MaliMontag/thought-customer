@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component } from '@angular/core';
 import { CategoryService } from '../services/category.service';
 import { Router, RouterLink } from "@angular/router";
 import { UsersService } from '../services/users.service';
-
+import Swal from 'sweetalert2';
 @Component({
   selector: 'app-header',
   imports: [RouterLink],
@@ -15,7 +15,7 @@ export class Header {
   isSidebarOpen: boolean = true; // נניח שמתחיל פתוח
   showAccountMenu: boolean = false;
   isLoggedIn: boolean = false; // המשתנה שקובע מה להציג
-
+  userName: string = '';
    checkLoginStatus() {
     // !! הופך את הערך לבוליאני (אם יש ערך זה אמת, אם null זה שקר)
     this.isLoggedIn = !!localStorage.getItem('userId');
@@ -38,6 +38,22 @@ export class Header {
         console.error('Error fetching thoughts', err);
       }
     });
+
+    if(this.isLoggedIn){
+      this._usersService.getUserById(+localStorage.getItem('userId')!).subscribe({
+        next: (res) => {
+          this.userName = res.userName;
+          console.log(res.userName);
+          console.log("la la la");
+          
+          
+          this.cdRef.detectChanges();
+        },
+        error: (err) => {
+          console.log(err);
+        }
+      });
+    }
   }
 
 
@@ -65,7 +81,26 @@ export class Header {
     this._usersService.signingOut().subscribe({
       next: (res) => {
         console.log("Signed out successfully", res);
+
+
+Swal.fire({
+  title: "Bye!",
+  text: "You Have Been Signed Out.",
+  imageUrl: "assets/logo.png",
+  imageWidth: 400,
+  imageHeight: 200,
+  imageAlt: "Custom image"
+});
+
+// Swal.fire({
+//   position: "top-end",
+//   icon: "success",
+//   title: "Your work has been saved",
+//   showConfirmButton: false,
+//   timer: 1500
+// });
         localStorage.removeItem("userId");
+        this.cdRef.detectChanges();
          this.checkLoginStatus(); 
     this.showAccountMenu = false; 
       },

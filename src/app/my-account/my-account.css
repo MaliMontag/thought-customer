@@ -286,3 +286,20 @@
         text-align: center;
     }
 }
+
+.points-badge {
+    background: #fdf2f2;
+    border: 2px solid #ff4d4d;
+    color: #ff4d4d;
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+}
+
+.number {
+    font-size: 1.5rem;
+}

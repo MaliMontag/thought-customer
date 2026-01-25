@@ -9,16 +9,20 @@
 
     <!-- תוכן ראשי (ההגיג עצמו) -->
     <section class="main-card">
-        
+
         <header class="thought-header">
             <h1 class="detail-title">{{ thought.title }}</h1>
-            
+
             <!-- פרטי מחבר -->
             <div class="author-row">
                 @if(thought.userDTO.image){
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to={{thought.userDTO.email}}" target="_blank">
                     <img [src]="getImageUrl(thought.userDTO.image)" alt="פרופיל" class="author-avatar">
+                </a>
                 } @else {
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to={{thought.userDTO.email}}" target="_blank">
                     <img [src]="profileImageUrl" alt="אורח" class="author-avatar">
+                </a>
                 }
                 <div class="author-text">
                     <span class="author-name">{{ thought.userDTO.userName || 'אנונימי' }}</span>
@@ -42,57 +46,61 @@
         <!-- כפתור לייק גדול -->
         <div class="actions-bar">
             <button class="big-like-btn" (click)="like()">
-                <span class="heart-emoji">❤️</span> 
+                <span class="heart-emoji">❤️</span>
                 <span class="count-text">{{thought.likesList?.length || 0}} אהבו את זה</span>
             </button>
         </div>
 
+         @if(userIdFromLocalStorage == thought.userDTO.id || isAdmin==true) {
+        <button class="delete-btn" (click)="deleteThought()">מחיקה</button>
+        }
     </section>
 
     <!-- סרגל צד (תגובות) -->
     <aside class="sidebar-card">
         <h3 class="comments-title">מה חושבים על זה? 💬</h3>
-        
+
         <div class="comments-list">
             @for(x of thought.responseList || []; track x.id){
             <div class="comment-bubble">
                 <div class="comment-header">
                     @if(x.user?.image){
-                        <img [src]="getImageUrl(x.user.image)" class="comment-avatar">
+                    <img [src]="getImageUrl(x.user.image)" class="comment-avatar">
                     } @else {
-                        <img [src]="profileImageUrl" class="comment-avatar">
+                    <img [src]="profileImageUrl" class="comment-avatar">
                     }
-                    <span class="comment-author">{{ x.user?.userName || 'אורח' }}</span>
+                    <span class="comment-author">{{ x.user.userName  }}</span>
                 </div>
                 <p class="comment-text">{{ x.content }}</p>
             </div>
             } @empty {
-                <div class="no-comments">
-                    <p>עדיין אין תגובות...<br>היו הראשונים להגיב! 👇</p>
-                </div>
+            <div class="no-comments">
+                <p>עדיין אין תגובות...<br>היו הראשונים להגיב! 👇</p>
+            </div>
             }
 
-             <div class="response-window-wrapper" [class.open]="isResponseOpen">
-            <app-add-response></app-add-response>
-        </div>
+            <div class="response-window-wrapper" [class.open]="isResponseOpen">
+                <app-add-response (responseSaved)="isResponseOpen = false"></app-add-response>
+            </div>
         </div>
     </aside>
 
     <!-- כפתור צף להוספת תגובה -->
     <button class="add-response-fab" (click)="toggleResponse()" [class.active]="isResponseOpen">
         @if (!isResponseOpen) {
-            <span class="material-icons">edit</span>
-            <span class="fab-label">הגב</span>
+        <span class="material-icons">edit</span>
+        <span class="fab-label">הגב</span>
         } @else {
-            <span class="material-icons">close</span>
+        <span class="material-icons">close</span>
         }
     </button>
 
-  
+    
+
 
 </div>
 } @else {
-    <div class="loading-state">
-        <p>...טוען דברים חכמים ⏳</p>
-    </div>
+<div class="loading-state">
+    <p>...טוען דברים חכמים ⏳</p>
+</div>
 }

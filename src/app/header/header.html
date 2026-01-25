@@ -2,7 +2,7 @@
     <!-- Top Header: לוגו וכותרת -->
     <div class="top-header-section">
         <div class="branding-area" routerLink="/">
-            <img src="assets/images/logo.gif" alt="לוגו" class="site-logo">
+            <img src="assets/logo.png" alt="לוגו" class="site-logo">
             <div class="text-container">
                 <h1 class="site-title">רגע של שכל</h1>
                 <span class="site-tagline">חידות | שירים | בדיחות</span>
@@ -29,7 +29,8 @@
             
             <button class="action-button sidebar-item" (click)="toggleAccountMenu()">
                 <span class="material-icons">person</span>
-                <span class="label">{{ isLoggedIn ? 'שלום, משתמש' : 'החשבון שלי' }}</span>
+                <!-- <span class="label">{{ isLoggedIn ? 'שלום{{userName}}, ' : 'החשבון שלי' }}</span> -->
+                <span class="label">{{ isLoggedIn ? 'שלום ' + userName + ',' : 'החשבון שלי' }}</span>
                 <span class="material-icons arrow-icon label">expand_more</span>
             </button>
 
@@ -87,8 +88,17 @@
             <!-- רשימת הקטגוריות המלאה -->
             @for (cat of categories; track cat.id) {
             <button class="category-button sidebar-item" (click)="filter(cat.categoryName)">
-                <span class="material-icons">label</span>
-                <span class="label">{{ cat.categoryName }}</span>
+  <span class="material-icons">
+            @switch (cat.categoryName) {
+                <!-- @case ('שירים') { music_note } -->
+                @case ('שירים') { history_edu }
+                @case ('חידות') { extension }
+                @case ('בדיחות') { sentiment_very_satisfied }
+                @case ('משפטים חכמים') {format_quote}
+                @case ('הומור שחור') {theater_comedy}
+                @default { label } <!-- אייקון ברירת מחדל אם השם לא תואם -->
+            }
+        </span>                <span class="label">{{ cat.categoryName }}</span>
             </button>
             }
         </div>

@@ -1,18 +1,20 @@
 <main class="home-container">
-    
+
     <!-- אלמנטים דקורטיביים לרקע (סמיילים מרחפים) -->
     <div class="background-decorations">
         <span>😂</span><span>🧩</span><span>🎵</span><span>🤔</span>
         <span>🤪</span><span>💡</span><span>🎈</span><span>🎨</span>
     </div>
-<header>
+    <header>
 
         <!-- פילטר גיל -->
         <div class="filter-wrapper">
             <span class="filter-label">למי זה מתאים?</span>
             <div class="select-container">
                 <select class="age-select" (change)="filterByAge($event)">
-                    <option value="">לכולם  </option>
+                    <option value="">
+                        <p class="all">לכולם</p>
+                    </option>
                     @for (age of ageOptions; track age.id) {
                     <option [value]="age.id">{{ age.ageName }}</option>
                     }
@@ -26,18 +28,28 @@
     @if (displayedThoughts.length > 0) {
     <section class="thoughts-grid">
         @for (x of displayedThoughts; track x.id) {
-        
-        <article class="thought-card" (click)="showDetails(x)">
-            <!-- כותרת הכרטיס -->
+
+        <a [routerLink]="['/thoughtDetails', x.id]" class="thought-card"> <!-- כותרת הכרטיס -->
             <div class="card-header">
                 @if(x.userDTO?.image){
-                    <img [src]="getImageUrl(x.userDTO.image)" alt="פרופיל" class="user-avatar">
+                <img [src]="getImageUrl(x.userDTO.image)" alt="פרופיל" class="user-avatar">
                 } @else {
-                    <img [src]="profileImageUrl" alt="אורח" class="user-avatar">
+                <img [src]="profileImageUrl" alt="אורח" class="user-avatar">
                 }
                 <div class="user-info">
                     <span class="username">{{ x.userDTO?.userName || 'אנונימי' }}</span>
                 </div>
+                <div class="user-rank-wrapper">
+            <span class="user-points">⭐ {{ x.userDTO.points }} נקודות</span>
+            <span class="rank-badge" [ngClass]="getRankClass(x.userDTO.points)">
+                | {{ getRankName(x.userDTO.points) }}
+            </span>
+
+            <div class="age-badge">
+        <span class="material-icons age-icon">child_care</span>
+        {{ x.age?.ageName  }}
+    </div>
+        </div>
             </div>
 
             <!-- תוכן -->
@@ -52,25 +64,22 @@
                 }
             </div>
 
-            <!-- פוטר -->
+            <!-- פוטר הכרטיס-->
             <div class="card-footer">
                 <button class="like-btn" (click)="$event.stopPropagation(); addLike(x.id)">
-                    <span class="heart-icon">❤️</span> 
+                    <span class="heart-icon">❤️</span>
                     <span class="like-count">{{x.likesList?.length || 0}}</span>
                 </button>
 
-                <button class="fun-button">
-                    כנסו לראות 👈
-                </button>
+               
             </div>
-        </article>
-        }
+        </a>
+       }
     </section>
     } @else {
-        <div class="no-thoughts">
-        <p>...טוען דברים חכמים ⏳</p>
-        </div>
+    <div class="no-thoughts">
+        <p>טוען דברים חכמים... ⏳</p>
+    </div>
     }
-    
-   
+
 </main>

@@ -18,6 +18,13 @@
                      <img src="assets/images/profile-image.png" alt="פרופיל" class="profile-avatar">
                  }
             </div>
+            <div class="score-container" *ngIf="user">
+  <div class="points-badge">
+    <span class="star">⭐</span>
+    <span class="number">{{ user.points }}</span>
+    <span class="text">נקודות שכל</span>
+  </div>
+</div>
             <div class="profile-info">
                 <h1>{{ user.userName }}</h1>
                 <span class="profile-badge">חבר בקהילה</span>

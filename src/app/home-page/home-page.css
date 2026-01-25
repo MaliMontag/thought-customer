@@ -93,14 +93,14 @@
 .filter-wrapper {
     margin-top: 0px;
     display: flex;
-    justify-content: center;
+    justify-content: left;
     align-items: center;
     gap: 10px;
 }
 
 .filter-label {
-    font-weight: 700;
-    color: var(--primary-pop);
+    font-weight: 500;
+    /* color: var(--primary-pop); */
 }
 
 .select-container {
@@ -109,29 +109,35 @@
 
 .age-select {
     appearance: none;
-    border: 2px solid var(--secondary-pop);
-    background: white;
-    padding: 10px 40px 10px 20px;
-    border-radius: 50px;
+    /* border: 2px solid ; */
+    /* background: rgb(221, 243, 252); */
+    opacity: 0.8; 
+    padding: 10px 40px 10px 50px;
+    /* border-radius: 40px; */
     font-size: 1rem;
-    font-weight: 500;
-    color: var(--text-dark);
+    font-weight: 400;
+    /* color: var(--text-dark); */
     cursor: pointer;
-    box-shadow: 4px 4px 0px rgba(78, 205, 196, 0.4); /* צל קשיח */
-    transition: all 0.2s;
+    /* box-shadow: 4px 4px 0px rgba(78, 205, 196, 0.4); */
+    /* transition: all 0.2s; */
+    /* align-items: end; */
 }
 
 .age-select:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px rgba(78, 205, 196, 0.4);
+    /* transform: translate(-2px, -2px); */
+    /* box-shadow: 6px 6px 0px rgba(78, 205, 196, 0.4); */
+transform: scale(1.03);
 }
 
+.all{
+        font-size: 1rem;
+    }
 .custom-arrow {
     position: absolute;
     left: 10px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--secondary-pop);
+    /* color: var(--secondary-pop); */
     pointer-events: none;
 }
 
@@ -139,12 +145,16 @@
 .thoughts-grid {
     display: grid;
     /* 3 עמודות בדיוק */
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 35px;
 }
 
+
+
 /* --- כרטיס בודד - עיצוב "בועה" --- */
 .thought-card {
+    text-decoration: none; /* מסיר את הקו התחתון */
+    color: inherit; /* שומר על צבע הטקסט המקורי (ולא הופך אותו לכחול) */
     background-color: white;
     border-radius: 24px; /* פינות עגולות מאוד */
     padding: 20px;
@@ -277,10 +287,8 @@
 .no-thoughts {
     grid-column: 1 / -1;
     text-align: center;
-    background: white;
     padding: 40px;
     border-radius: 20px;
-    box-shadow: 8px 8px 0 rgba(0,0,0,0.05);
     font-size: 1.3rem;
     font-weight: bold;
     color: #888;
@@ -303,4 +311,65 @@
     .home-container {
         padding: 80px 15px;
     }
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column; /* שם המשתמש למעלה, הדרגה מתחת */
+    gap: 2px;
+}
+
+.username {
+    font-weight: bold;
+    color: #333;
+}
+
+.user-rank-wrapper {
+    font-size: 0.85rem;
+    color: #666;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.rank-badge {
+    font-weight: 600;
+}
+
+/* צבעים לדרגות */
+.rank-master { color: #d4af37; } /* זהב לפילוסוף */
+.rank-advanced { color: #2ecc71; } /* ירוק להוגה דעות */
+.rank-basic { color: #3498db; } /* כחול לאחרים */
+
+/* עיצוב ה-wrapper כדי שיכיל את הכל בצורה מסודרת */
+.user-rank-wrapper {
+    display: flex;
+    flex-direction: column; /* מסדר את הנקודות והגיל אחד מתחת לשני */
+    align-items: flex-end;
+    gap: 4px;
+}
+
+/* עיצוב תגית הגיל */
+.age-badge {
+    background-color: #f0f4f8; /* צבע רקע עדין */
+    color: #546e7a; /* צבע טקסט רגוע */
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #cfd8dc;
+    transition: all 0.3s ease;
+}
+
+.age-badge:hover {
+    background-color: #e1f5fe;
+    border-color: #03a9f4;
+    color: #01579b;
+}
+
+.age-icon {
+    font-size: 14px !important;
 }

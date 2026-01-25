@@ -15,7 +15,7 @@ import { ActivatedRoute } from '@angular/router';
 import { AiChat } from '../ai-chat/ai-chat';
 @Component({
   selector: 'app-home-page',
-  imports: [RouterModule, CommonModule,AiChat],
+  imports: [RouterModule, CommonModule, AiChat],
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
 })
@@ -26,32 +26,29 @@ export class HomePage implements OnInit {
   categories: Category[] = [];
   ageOptions: Age[] = [];
   profileImageUrl: string = "assets/images/profile-image.png";
-    chatImageUrl: string = "assets/images/chat-image.png";
+  chatImageUrl: string = "assets/images/chat-image.png";
 
   id: number = 1
   // id: number = Number(localStorage.getItem("userId"));
 
 
   constructor(private route: ActivatedRoute, private service: ThoughtService, private sanitizer: DomSanitizer, private router: Router, private _ageService: AgeService, private _categoryService: CategoryService, private cdRef: ChangeDetectorRef, private _usersService: UsersService, private _likesService: LikesService) { }
-  
+
   ngOnInit(): void {
-   
+
     this.service.getThoughts().subscribe({
       next: (data) => {
         console.log("thoughts came from server");
         //לרענן את התצוגה
         this.displayedThoughts = data;
         this.listOfThoughts = data;
+        this.sortThoughtsByDateDescending();
         this.cdRef.detectChanges();
         console.log(data);
-
-        console.log("cccc");
         // console.log(this.displayedThoughts);
         // console.log(this.displayedThoughts[0].userDTO.image);
         // console.log(this.displayedThoughts[0].userDTO);
         if (this.displayedThoughts.length > 0 && this.displayedThoughts[0].userDTO) {
-          console.log(this.displayedThoughts[0].userDTO.image);
-          console.log(this.displayedThoughts[0].userDTO);
         } else {
           console.log("המערך ריק או חסר userDTO בהגיג הראשון.");
         }
@@ -61,12 +58,13 @@ export class HomePage implements OnInit {
       }
     });
 
-//פילטור על פי קטגוריה מהנתיב
-     this.route.queryParamMap.subscribe(params => {
+    //פילטור על פי קטגוריה מהנתיב
+    this.route.queryParamMap.subscribe(params => {
       const filterStatus = params.get('categoryName');
+      localStorage.setItem('filterStatus', filterStatus || '');
       if (filterStatus) {
         console.log(filterStatus);
-        
+
         // עשה משהו רק אם הנתון קיים
         this.filterByCategory(filterStatus);
       } else {
@@ -87,10 +85,8 @@ export class HomePage implements OnInit {
       }
 
     });
-
-
+   
   }
-
   //פונקצית המרת התמונה
   getImageUrl(base64Image: string): SafeUrl {
     const fullUrl = 'data:image/jpeg;base64,' + base64Image;
@@ -100,13 +96,25 @@ export class HomePage implements OnInit {
 
   filterByCategory(categoryName: string) {
     console.log("im filtering by category");
-    
+
     this.displayedThoughts = this.listOfThoughts.filter(
       t => t.categoryDTO.categoryName === categoryName
     );
+    this.sortThoughtsByDateDescending();
   }
 
 
+  sortThoughtsByDateDescending(): void {
+    console.log("Starting date sort: Newest first.");
+    this.displayedThoughts.sort((a, b) => {
+      const dateA = new Date(a.date);
+      const dateB = new Date(b.date);
+      return dateB.getTime() - dateA.getTime();
+    });
+
+    this.cdRef.detectChanges();
+    console.log("Date sort completed.");
+  }
 
   filterByAge(event: Event) {
     const selectedAge = Number((event.target as HTMLSelectElement).value);
@@ -125,11 +133,24 @@ export class HomePage implements OnInit {
   }
 
   //פונקצית מעבר להגיג ספציפי
-  showDetails(thought: Thought) {
-    this.router.navigate(['/thoughtDetails', thought.id])
-  }
+  // showDetails(thought: Thought) {
+  //   this.router.navigate(['/thoughtDetails', thought.id])
+  // }
 
+// פונקציה שמחזירה את שם הדרגה לפי הניקוד
+getRankName(points: number): string {
+    if (points >= 100) return 'פילוסוף דגול 🏛️';
+    if (points >= 50) return 'הוגה דעות 🧠';
+    if (points >= 20) return 'חובב חוכמה ✨';
+    return 'מתחיל סקרן 🌱';
+}
 
+// אופציונלי: פונקציה שמחזירה קלאס ל-CSS כדי לצבוע דרגות שונות
+getRankClass(points: number): string {
+    if (points >= 100) return 'rank-master';
+    if (points >= 50) return 'rank-advanced';
+    return 'rank-basic';
+}
 
 
   addLike(thoughtId: number) {
@@ -150,12 +171,14 @@ export class HomePage implements OnInit {
       }
     });
   }
-  
 
-   isChatOpen: boolean = false;
+
+  isChatOpen: boolean = false;
 
   toggleChat() {
     this.isChatOpen = !this.isChatOpen;
   }
-  
+
+
+
 }

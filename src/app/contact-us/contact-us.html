@@ -1,0 +1,45 @@
+<!-- אנימציית רקע -->
+<div class="background-decorations">
+    <span>✉️</span><span>📞</span><span>💬</span><span>🤝</span>
+    <span>💡</span><span>✨</span><span>🚀</span><span>📫</span>
+</div>
+
+<div class="contact-container">
+    
+    <div class="contact-card">
+        
+        <header class="form-header">
+            <h1 class="form-title">צור קשר ✉️</h1>
+            <p class="form-subtitle">יש לך שאלות? הערות? נשמח לשמוע ממך!</p>
+        </header>
+        
+        <!-- הטופס -->
+        <form action="https://formspree.io/f/xovgwzdd" method="POST" target="_blank" class="contact-form">
+            
+            <div class="form-group">
+                <label for="name" class="form-label">שם מלא</label>
+                <input type="text" id="name" name="Name" class="form-input" 
+                       placeholder="איך קוראים לך?" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email" class="form-label">כתובת מייל לחזרה</label>
+                <input type="email" id="email" name="_replyto" class="form-input" 
+                       placeholder="example@mail.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="message" class="form-label">ההודעה שלך</label>
+                <textarea id="message" name="Message" class="form-textarea" 
+                          rows="6" placeholder="כתוב כאן את כל מה שתרצה לספר לנו..." required></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn" onclick="window.location.href = '/';">
+                <span class="material-icons">send</span>
+                שלח פנייה
+            </button>
+            
+        </form>
+    </div>
+
+</div>

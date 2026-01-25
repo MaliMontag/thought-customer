@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+:host {
+    /* אותם משתנים כמו בשאר הפרויקט */
+    --primary-pop: #ff6b6b; /* ורוד */
+    --secondary-pop: #4ecdc4; /* טורקיז */
+    --text-dark: #2d3436;
+    --card-bg: #ffffff;
+    
+    font-family: 'Rubik', sans-serif;
+    display: block;
+    min-height: 100vh;
+    
+    background-image: linear-gradient(to top, #f3e7e9 0%, #e3eeff 99%, #e3eeff 100%);
+    background-attachment: fixed;
+}
+
+/* --- רקע אימוג'ים --- */
+.background-decorations {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+}
+.background-decorations span {
+    position: absolute; font-size: 3rem; opacity: 0.15;
+    animation: float 20s infinite linear;
+}
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* --- Container --- */
+.contact-container {
+    position: relative;
+    z-index: 1;
+    max-width: 600px; /* רוחב נוח לטופס */
+    margin: 0 auto;
+    
+    /* ריפוד מותאם: 280px מימין בגלל הסרגל הראשי */
+    padding: 100px 280px 40px 20px; 
+    
+    direction: rtl;
+    display: flex;
+    justify-content: center;
+}
+
+/* --- הכרטיס --- */
+.contact-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 2px solid white;
+}
+
+/* --- כותרות --- */
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin: 0 0 10px 0;
+}
+
+.form-subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    margin: 0;
+}
+
+/* --- שדות הטופס --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #eef2f5;
+    border-radius: 12px;
+    font-family: 'Rubik', sans-serif;
+    font-size: 1rem;
+    background: #f9fafb;
+    box-sizing: border-box;
+    transition: all 0.2s;
+}
+
+.form-input:focus, .form-textarea:focus {
+    border-color: var(--secondary-pop); /* טורקיז בפוקוס */
+    background: white;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* --- כפתור שליחה --- */
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, var(--primary-pop), #ff8e8e);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    transition: all 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+}
+
+/* רספונסיביות */
+@media (max-width: 900px) {
+    .contact-container {
+        padding: 90px 20px 40px 20px; /* ביטול הרווח מימין במובייל */
+    }
+}

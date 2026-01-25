@@ -44,4 +44,15 @@ export class ThoughtService {
       ) as Observable<string>;
   }
 
+  // deleteThought(thoughtId: number): Observable<any> {
+  //   return this.http.delete(`${this.baseUrl}/delete/${thoughtId}`, { withCredentials: true });
+  // }
+
+  deleteThought(thoughtId: number): Observable<any> {
+  return this.http.delete(`${this.baseUrl}/delete/${thoughtId}`, {
+    withCredentials: true,
+    responseType: 'text' // <--- השורה הזו פותרת את הבעיה!
+  });
+}
+
 }

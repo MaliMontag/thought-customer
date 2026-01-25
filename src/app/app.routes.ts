@@ -7,6 +7,7 @@ import { SignIn } from './sign-in/sign-in';
 import { SignUp } from './sign-up/sign-up';
 import { UploadThought } from './upload-thought/upload-thought';
 import { AddResponse } from './add-response/add-response';
+import { ContactUs } from './contact-us/contact-us';
 
 export const routes: Routes = [
   { path: '', component: HomePage },
@@ -17,6 +18,7 @@ export const routes: Routes = [
   { path: 'sign-in', component: SignIn },
   { path: 'sign-up', component: SignUp },
   { path: 'upload-thought', component: UploadThought },
+{path: 'contact-us', component:ContactUs},
   { path: '**', component: NotFound }
 
 ];
