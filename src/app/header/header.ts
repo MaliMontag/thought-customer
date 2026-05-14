@@ -10,13 +10,13 @@ import Swal from 'sweetalert2';
   styleUrl: './header.css',
 })
 export class Header {
-    private menuTimer: any;
+  private menuTimer: any;
 
   isSidebarOpen: boolean = true; // נניח שמתחיל פתוח
   showAccountMenu: boolean = false;
   isLoggedIn: boolean = false; // המשתנה שקובע מה להציג
   userName: string = '';
-   checkLoginStatus() {
+  checkLoginStatus() {
     // !! הופך את הערך לבוליאני (אם יש ערך זה אמת, אם null זה שקר)
     this.isLoggedIn = !!localStorage.getItem('userId');
   }
@@ -24,7 +24,7 @@ export class Header {
   categories: any[] = [];
   constructor(private _usersService: UsersService, private router: Router, private _categoryService: CategoryService, private cdRef: ChangeDetectorRef) { }
   ngOnInit(): void {
-        this.checkLoginStatus();
+    this.checkLoginStatus();
 
     this._categoryService.getCategories().subscribe({
       next: (data) => {
@@ -39,14 +39,12 @@ export class Header {
       }
     });
 
-    if(this.isLoggedIn){
+    if (this.isLoggedIn) {
       this._usersService.getUserById(+localStorage.getItem('userId')!).subscribe({
         next: (res) => {
           this.userName = res.userName;
           console.log(res.userName);
-          console.log("la la la");
-          
-          
+
           this.cdRef.detectChanges();
         },
         error: (err) => {
@@ -62,7 +60,7 @@ export class Header {
 
   }
 
-   toggleAccountMenu() {
+  toggleAccountMenu() {
     this.showAccountMenu = !this.showAccountMenu;
   }
 
@@ -83,26 +81,26 @@ export class Header {
         console.log("Signed out successfully", res);
 
 
-Swal.fire({
-  title: "Bye!",
-  text: "You Have Been Signed Out.",
-  imageUrl: "assets/logo.png",
-  imageWidth: 400,
-  imageHeight: 200,
-  imageAlt: "Custom image"
-});
+        Swal.fire({
+          title: "Bye!",
+          text: "You Have Been Signed Out.",
+          imageUrl: "assets/logo.png",
+          imageWidth: 400,
+          imageHeight: 200,
+          imageAlt: "Custom image"
+        });
 
-// Swal.fire({
-//   position: "top-end",
-//   icon: "success",
-//   title: "Your work has been saved",
-//   showConfirmButton: false,
-//   timer: 1500
-// });
+        // Swal.fire({
+        //   position: "top-end",
+        //   icon: "success",
+        //   title: "Your work has been saved",
+        //   showConfirmButton: false,
+        //   timer: 1500
+        // });
         localStorage.removeItem("userId");
         this.cdRef.detectChanges();
-         this.checkLoginStatus(); 
-    this.showAccountMenu = false; 
+        this.checkLoginStatus();
+        this.showAccountMenu = false;
       },
       error: (err) => {
         console.log("Error signing out", err);
@@ -121,17 +119,16 @@ Swal.fire({
 
   filter(categoryName: string) {
     this.router.navigate(['/'], { queryParams: { categoryName: categoryName } });
-    this.showAccountMenu = false; 
-    
+    this.showAccountMenu = false;
   }
 
-  showAll(){
+  showAll() {
     this.router.navigate(['/']);
-        this.showAccountMenu = false; 
+    this.showAccountMenu = false;
 
   }
 
-    openAccountMenu() {
+  openAccountMenu() {
     // אם הייתה פקודה לסגור - נבטל אותה כי המשתמש חזר/נכנס
     if (this.menuTimer) {
       clearTimeout(this.menuTimer);
@@ -139,7 +136,7 @@ Swal.fire({
     this.showAccountMenu = true;
   }
 
-   // פונקציה לסגירה (עם השהייה)
+  // פונקציה לסגירה (עם השהייה)
   closeAccountMenu() {
     // נחכה 200 מילי-שניות לפני שנסגור
     this.menuTimer = setTimeout(() => {
@@ -147,11 +144,11 @@ Swal.fire({
     }, 200); // 200ms זה זמן מצוין - לא מהר מדי ולא לאט מדי
   }
 
-    // עדכון גם לפונקציית סגירת הסרגל הראשי כדי שלא ייסגר בטעות בזמן שאת בתפריט
-   closeSidebar() {
+  // עדכון גם לפונקציית סגירת הסרגל הראשי כדי שלא ייסגר בטעות בזמן שהות בתפריט
+  closeSidebar() {
     // נסגור רק אם אנחנו לא בתוך תהליך של תפריט פתוח
     if (this.isSidebarOpen && !this.showAccountMenu) {
-       this.isSidebarOpen = false;
+      this.isSidebarOpen = false;
     }
   }
 }
