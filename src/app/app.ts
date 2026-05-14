@@ -3,7 +3,7 @@ import { RouterModule } from '@angular/router';
 import { SignIn } from './sign-in/sign-in';
 import { HomePage } from "./home-page/home-page";
 import { SignUp } from "./sign-up/sign-up";
-import { ThoughtDetails } from "./thoughtDetails/thoughtDetails";
+import { ThoughtDetails } from "./thought-details/thought-details";
 import { NotFound } from './not-found/not-found';
 import { MyAccount } from './my-account/my-account';
 import { UploadThought } from './upload-thought/upload-thought';

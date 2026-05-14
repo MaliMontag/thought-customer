@@ -16,8 +16,8 @@ import { Location } from '@angular/common';
 @Component({
   selector: 'app-thought-details',
   imports: [CommonModule, RouterOutlet, AddResponse],
-  templateUrl: './thoughtDetails.html',
-  styleUrl: './thoughtDetails.css',
+  templateUrl: './thought-details.html',
+  styleUrl: './thought-details.css',
 })
 export class ThoughtDetails implements OnInit {
 

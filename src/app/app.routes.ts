@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { HomePage } from './home-page/home-page';
-import { ThoughtDetails } from './thoughtDetails/thoughtDetails';
+import { ThoughtDetails } from './thought-details/thought-details';
 import { NotFound } from './not-found/not-found';
 import { MyAccount } from './my-account/my-account';
 import { SignIn } from './sign-in/sign-in';

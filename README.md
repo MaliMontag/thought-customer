@@ -1,77 +1,115 @@
-# thoughtsAngular
+# thought-customer (thoughts-angular)
 
-This is an Angular project (local path: `f:\New folder\פרוייקט עם מלי\thoughtsAngular`).
+לקוח **Angular 20** לאפליקציית "הגיגים": צפייה בהגיגים, פרטי הגיג, תגובות, לייקים, הרשמה והתחברות, העלאת הגיג, צ'אט AI, ויצירת קשר. האפליקציה בנויה עם **SSR** (רינדור בצד שרת) ומתחברת ל־**API ב־Spring** (ברירת מחדל בקוד: `http://localhost:8080`).
 
-Quick steps to run locally:
+---
 
-- Install dependencies: `npm install`
-- Start dev server: `npm start`
+## דרישות מקדימות
 
-How to upload to GitHub (short):
+- [Node.js](https://nodejs.org/) (גרסה תואמת ל־Angular 20 — לרוב LTS עדכני)
+- `npm`
+- שרת ה־API רץ ונגיש (ראו סעיף "שרת ו־CORS")
 
-1. Initialize git: `git init`.
-2. Add files: `git add .`.
-3. Commit: `git commit -m "Initial commit"`.
-4. Create a GitHub repo and add remote.
-5. Push: `git push -u origin main`.
+---
 
-See the project owner for environment-specific notes.
-# ThoughtsAngular
-
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.1.
-
-## Development server
-
-To start a local development server, run:
+## התקנה והרצה
 
 ```bash
-ng serve
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+הדפדפן: **http://localhost:4200/** (ריענון אוטומטי בעת שינוי קבצים).
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+בנייה לפרודקשן:
 
 ```bash
-ng generate component component-name
+npm run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+פלט ב־`dist/thoughtsAngular/`.
+
+הרצת השרת אחרי בניית SSR (כפי שמוגדר ב־`package.json`):
 
 ```bash
-ng generate --help
+npm run serve:ssr:thoughtsAngular
 ```
 
-## Building
+---
 
-To build the project run:
+## חיבור ל־API
 
-```bash
-ng build
+כל השירותים תחת `src/app/services/` מצביעים על בסיס כמו:
+
+`http://localhost:8080/api/...`
+
+(משתמשים, הגיגים, קטגוריות, גילאים, תגובות, לייקים וכו').
+
+- אם ה־API רץ על כתובת או פורט אחר — צריך לעדכן את ה־`baseUrl` בכל שירות (או בעתיד: קובץ `environment` מרכזי).
+- יש **אינטרספטור HTTP** ב־`src/app/interceptors/http-request.interceptor.ts` שמוסיף `withCredentials: true` לבקשות — חשוב לעוגיות / סשן כשהדפדפן והשרת בדומיינים שונים. חלק מהקריאות בשירותים מגדירות זאת שוב במפורש.
+
+**CORS:** השרת חייב לאפשר את מקור הפרונט (למשל `http://localhost:4200`) ולתמוך ב־credentials אם נעשה שימוש בעוגיות.
+
+---
+
+## נתיבים בעמוד (Routing)
+
+מוגדרים ב־`src/app/app.routes.ts`:
+
+| נתיב | תיאור |
+|------|--------|
+| `/` | דף הבית — רשימת הגיגים |
+| `/thoughtDetails/:id` | פרטי הגיג (תיקיית הקוד: `thought-details/`) |
+| `/sign-in`, `/sign-up` | התחברות והרשמה |
+| `/my-account` | החשבון שלי |
+| `/upload-thought` | העלאת הגיג |
+| `/add-response` | הוספת תגובה |
+| `/contact-us` | יצירת קשר |
+| `**` | דף לא נמצא |
+
+צ'אט ה־AI מוטמע בפריסה הראשית (`app` / `home-page`) ולא כנתיב נפרד.
+
+---
+
+## מבנה תיקיות (עיקרי)
+
+```
+src/app/
+├── add-response/       # טופס תגובה
+├── ai-chat/            # רכיב צ'אט AI
+├── contact-us/
+├── footer/, header/
+├── home-page/
+├── interceptors/       # אינטרספטורי HTTP
+├── models/             # מודלים (DTO וכו')
+├── my-account/
+├── not-found/
+├── services/           # קריאות ל־API
+├── sign-in/, sign-up/
+├── thought-details/    # דף פרטי הגיג (URL נשאר thoughtDetails)
+├── upload-thought/
+├── app.config.ts       # הגדרות אפליקציה (HTTP, router, SSR)
+├── app.routes.ts
+└── app.routes.server.ts  # מצבי רינדור ל־SSR (כולל דינמי ל־thoughtDetails)
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## טכנולוגיות
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+- Angular 20, TypeScript, RxJS  
+- `@angular/ssr` — רינדור בשרת  
+- SweetAlert2 — הודעות למשתמש  
+- בדיקות יחידה (אופציונלי): `npm test`
 
-```bash
-ng test
-```
+---
 
-## Running end-to-end tests
+## Git
 
-For end-to-end (e2e) testing, run:
+אל תשמרו **סיסמאות או Personal Access Tokens** בתוך כתובת ה־`git remote`. אם דלף טוקן — בטלו אותו ב־GitHub והגדירו מחדש אימות (למשל SSH או Credential Manager).
 
-```bash
-ng e2e
-```
+---
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## רישיון ופרטים נוספים
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+הפרויקט מסומן כ־`private` ב־`package.json`. לשאלות סביבת ריצה או פריסה — לפי הסכם עם בעלת הפרויקט.
